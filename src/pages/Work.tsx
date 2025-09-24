@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Navigation } from '@/components/Navigation';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { projects, Project } from '@/data/projects';
@@ -22,8 +21,6 @@ const Work = () => {
 
   return (
     <div className="bg-background min-h-screen">
-      <Navigation />
-      
       {/* Header */}
       <section className="pt-32 pb-16">
         <div className="container mx-auto px-6">

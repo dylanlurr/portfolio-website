@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Navigation } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
@@ -37,8 +36,6 @@ const blogPosts = [
 const Blog = () => {
   return (
     <div className="bg-background min-h-screen">
-      <Navigation />
-      
       {/* Header */}
       <section className="pt-32 pb-16">
         <div className="container mx-auto px-6">

@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { Hero } from '@/components/Hero';
-import { Navigation } from '@/components/Navigation';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { getFeaturedProjects } from '@/data/projects';
@@ -11,8 +10,6 @@ const Index = () => {
 
   return (
     <div className="bg-background">
-      <Navigation />
-      
       {/* Hero Section */}
       <Hero />
 
