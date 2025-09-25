@@ -54,11 +54,11 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
         {/* Project Info */}
         <div className="flex-1 flex flex-col">
-          <h3 className="text-xl font-display font-semibold mb-3 group-hover:text-accent transition-colors duration-300">
+          <h3 className="text-xl font-display font-semibold mb-3 text-foreground group-hover:text-accent transition-colors duration-300">
             {project.title}
           </h3>
           
-          <p className="text-muted-foreground mb-4 leading-relaxed">
+          <p className="text-foreground/80 mb-4 leading-relaxed">
             {project.description}
           </p>
 
