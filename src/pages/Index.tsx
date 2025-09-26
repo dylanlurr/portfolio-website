@@ -4,7 +4,7 @@ import { Hero } from '@/components/Hero';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { getFeaturedProjects } from '@/data/projects';
-import { ArrowRight, Code2, Brain, TrendingUp, ChevronLeft, ChevronRight, Github, ExternalLink, FileText, Play, Figma } from 'lucide-react';
+import { ArrowRight, Code2, Brain, TrendingUp, ChevronLeft, ChevronRight, Github, ExternalLink, FileText, Play, Figma, Award } from 'lucide-react';
 
 const Index = () => {
   const featuredProjects = getFeaturedProjects();
@@ -133,7 +133,7 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-16 pt-20"
+            className="text-center mb-12 pt-20"
           >
             <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
               Projects I've Built
@@ -144,7 +144,7 @@ const Index = () => {
           </motion.div>
 
           {/* Projects List */}
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="space-y-12">
               {featuredProjects.map((project) => (
                 <motion.div
@@ -166,6 +166,125 @@ const Index = () => {
                         </h2>
                       </div>
                     </div>
+
+                    {/* Project Images */}
+                    {project.id === 'medivio' && (
+                      <div className="flex gap-4 mb-6">
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/medivio/med3.jpeg" 
+                            alt="MediVio Interface 1"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/medivio/med4.jpeg" 
+                            alt="MediVio Interface 2"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {project.id === 'meth-math-solver' && (
+                      <div className="flex gap-4 mb-6">
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/meth/meth1.jpeg" 
+                            alt="Meth AI Interface 1"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/meth/meth2.jpeg" 
+                            alt="Meth AI Interface 2"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/meth/meth3.jpeg" 
+                            alt="Meth AI Interface 3"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/meth/meth4.jpeg" 
+                            alt="Meth AI Interface 4"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {project.id === 'iris-recognition-app' && (
+                      <div className="flex gap-4 mb-6">
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/iris/iris1.jpeg" 
+                            alt="IRIS App Interface 1"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/iris/iris2.jpeg" 
+                            alt="IRIS App Interface 2"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/iris/iris3.jpeg" 
+                            alt="IRIS App Interface 3"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/iris/iris4.jpeg" 
+                            alt="IRIS App Interface 4"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {project.id === 'cura-web3-health' && (
+                      <div className="flex gap-4 mb-6">
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/cura/cura1.jpeg" 
+                            alt="Cura Health Platform 1"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/cura/cura2.jpeg" 
+                            alt="Cura Health Platform 2"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/cura/cura3.jpeg" 
+                            alt="Cura Health Platform 3"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
+                          <img 
+                            src="/src/assets/project-images/cura/cura4.jpeg" 
+                            alt="Cura Health Platform 4"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
                     
                     <p className="text-muted-foreground leading-relaxed mb-6">
                       {project.description}
@@ -238,6 +357,17 @@ const Index = () => {
                         >
                           <Figma size={16} />
                           Prototype
+                        </a>
+                      )}
+                      {project.links.buidl && (
+                        <a 
+                          href={project.links.buidl} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                        >
+                          <Award size={16} />
+                          BUIDL
                         </a>
                       )}
                     </div>

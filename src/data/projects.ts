@@ -15,6 +15,7 @@ export interface Project {
     pitch_deck?: string;
     demo_video?: string;
     prototype?: string;
+    buidl?: string;
   };
   featured?: boolean;
   category: 'frontend' | 'ai' | 'quant' | 'fullstack';
@@ -62,6 +63,48 @@ export const projects: Project[] = [
     featured: true,
     category: 'ai',
     date: '2025'
+  },
+  {
+    id: 'iris-recognition-app',
+    title: 'IRIS (Innovative Recognition for Impaired Sights)',
+    description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
+    image: '/src/assets/project-images/iris/iris1.jpeg',
+    tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
+    metrics: [
+      { label: 'Target Users', value: 'Elderly & Visually Impaired' },
+      { label: 'Device Support', value: 'Low-to-Mid Range Android' },
+      { label: 'Year', value: '2025' }
+    ],
+    links: {
+      repo: 'https://github.com/valentypo/iris_application',
+      pitch_deck: 'https://pitch.com/v/iris-pitchdeck-6bpi4u',
+      demo_video: 'https://drive.google.com/file/d/1wqCd9k1_z7zeduwQUfpjJzqOxzsBXKPb/view',
+      prototype: 'https://www.figma.com/proto/AdBe2I15p1w9XObygvsebZ/I.R.I.S?node-id=0-1&t=mo4E3GJak2VP6FP0-1'
+    },
+    featured: true,
+    category: 'ai',
+    date: '2025'
+  },
+  {
+    id: 'cura-web3-health',
+    title: 'Cura',
+    description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
+    image: '/src/assets/project-images/cura/cura1.jpeg',
+    tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
+    metrics: [
+      { label: 'Architecture', value: 'Multi-Agent Web3' },
+      { label: 'Focus', value: 'Healthcare Accessibility' },
+      { label: 'Year', value: '2024' }
+    ],
+    links: {
+      repo: 'https://github.com/Jaliem/monkeysicp',
+      pitch_deck: 'https://www.canva.com/design/DAGw0ZQLx2M/AYmBFyvqojyDZB991JCx1Q/view?utm_content=DAGw0ZQLx2M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h882408de20',
+      demo_video: 'https://youtu.be/vHCXjr8FobY',
+      buidl: 'https://dorahacks.io/buidl/31744'
+    },
+    featured: true,
+    category: 'fullstack',
+    date: '2024'
   }
 ];
 
