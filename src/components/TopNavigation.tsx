@@ -6,7 +6,7 @@ export const TopNavigation = () => {
 
   const navItems = [
     { id: 'about', label: 'About Me' },
-    { id: 'experience', label: 'Experience' },
+    { id: 'experience', label: 'Skills & Experience' },
     { id: 'work', label: 'Projects' },
     { id: 'contact', label: 'Contact Me' }
   ];
@@ -22,29 +22,54 @@ export const TopNavigation = () => {
   useEffect(() => {
     const handleScroll = () => {
       const sections = navItems.map(item => item.id);
-      const scrollPosition = window.scrollY + 100;
+      const viewportHeight = window.innerHeight;
+      const scrollPosition = window.scrollY;
+      
+      // Find which section is most visible in the viewport
+      let activeSection = sections[0];
+      let maxVisibility = 0;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const element = document.getElementById(sections[i]);
-        if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
+      sections.forEach(sectionId => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          const elementTop = rect.top;
+          const elementBottom = rect.bottom;
+          
+          // Calculate how much of the section is visible
+          const visibleTop = Math.max(0, -elementTop);
+          const visibleBottom = Math.min(viewportHeight, elementBottom);
+          const visibleHeight = Math.max(0, visibleBottom - Math.max(0, elementTop));
+          
+          // Calculate visibility percentage
+          const visibility = visibleHeight / viewportHeight;
+          
+          // Section is considered active if it's more than 50% visible
+          if (visibility > 0.5 && visibility > maxVisibility) {
+            maxVisibility = visibility;
+            activeSection = sectionId;
+          }
         }
-      }
+      });
+
+      setActiveSection(activeSection);
     };
 
+    // Initial call to set the correct section on load
+    handleScroll();
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <motion.div 
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center"
+      className="fixed top-7 left-0 right-0 z-50 flex justify-center"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      <nav className="bg-card/90 backdrop-blur-strong rounded-full px-8 py-4 glass-card">
+      <nav className="bg-card/90 backdrop-blur-strong rounded-full px-8 py-2.5 glass-card">
         <div className="flex items-center space-x-8">
           {/* Navigation Items */}
           {navItems.map((item) => (

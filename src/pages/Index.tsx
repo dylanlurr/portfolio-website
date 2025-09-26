@@ -1,22 +1,46 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Hero } from '@/components/Hero';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Button } from '@/components/ui/button';
 import { getFeaturedProjects } from '@/data/projects';
-import { ArrowRight, Code2, Brain, TrendingUp, ChevronLeft, ChevronRight, Github, ExternalLink } from 'lucide-react';
+import { ArrowRight, Code2, Brain, TrendingUp, ChevronLeft, ChevronRight, Github, ExternalLink, FileText, Play, Figma } from 'lucide-react';
 
 const Index = () => {
   const featuredProjects = getFeaturedProjects();
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
+  // Auto-flip every 3 seconds
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    const interval = setInterval(() => {
+      setCurrentProjectIndex((prev) => (prev + 1) % featuredProjects.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [featuredProjects.length, isAutoPlaying]);
+
+  // Update selected project when current project changes
+  useEffect(() => {
+    setSelectedProject(featuredProjects[currentProjectIndex]);
+  }, [currentProjectIndex, featuredProjects]);
+
+  // Pause auto-play when user interacts
   const nextProject = () => {
+    setIsAutoPlaying(false);
     setCurrentProjectIndex((prev) => (prev + 1) % featuredProjects.length);
+    // Resume auto-play after 30 seconds of inactivity
+    setTimeout(() => setIsAutoPlaying(true), 30000);
   };
 
   const prevProject = () => {
+    setIsAutoPlaying(false);
     setCurrentProjectIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
+    // Resume auto-play after 30 seconds of inactivity
+    setTimeout(() => setIsAutoPlaying(true), 30000);
   };
 
   const currentProject = featuredProjects[currentProjectIndex];
@@ -31,31 +55,71 @@ const Index = () => {
       {/* Experience Section */}
       <section id="experience" className="snap-start min-h-screen py-20 relative flex items-center">
         <div className="container mx-auto px-6 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-              Experience
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              My professional and academic journey in technology and development.
-            </p>
-          </motion.div>
-          
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-8">
-              <div className="border-l-4 border-primary pl-6">
-                <h3 className="text-xl font-semibold mb-2">Computer Science Student</h3>
-                <p className="text-primary font-medium mb-2">BINUS University • 2022 - 2026</p>
-                <p className="text-muted-foreground">
-                  Currently in 5th semester, specializing in Software Engineering and Artificial Intelligence. 
-                  Focused on developing skills in frontend technologies, machine learning, and quantitative analysis.
-                </p>
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-center gap-28">
+              
+              {/* Left Side - Title and Description */}
+              <div className="flex-shrink-0 w-80">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                >
+                  <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                    Skills & Experience
+                  </h2>
+                  <p className="text-lg text-muted-foreground">
+                    My professional and academic journey in technology and development.
+                  </p>
+                </motion.div>
               </div>
+
+              {/* Right Side - Experience List */}
+              <div className="flex-2 max-w-3xl">
+                <motion.div
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="space-y-6">
+                    <div className="border-l-4 border-primary pl-6">
+                      <h3 className="text-lg font-semibold mb-1">Computer Science Student</h3>
+                      <p className="text-primary font-medium mb-2 text-sm">BINUS University · Sep 2023 – Present</p>
+                      <div className="text-muted-foreground space-y-0.5 text-sm">
+                        <p>• Pursuing a degree in Computer Science with a specialization in Artificial Intelligence</p>
+                        <p>• GPA: 3.52</p>
+                        <p>• Strong interest in problem-solving, creativity, and innovative software development</p>
+                      </div>
+                    </div>
+
+                    <div className="border-l-4 border-primary pl-6">
+                      <h3 className="text-lg font-semibold mb-1">Figma UI/UX Designer, Pitch Deck Designer</h3>
+                      <p className="text-primary font-medium mb-2 text-sm">Pekan IT 2024 – Unsika University · Jul 2024 – Sep 2024</p>
+                      <div className="text-muted-foreground space-y-0.5 text-sm">
+                        <p>• Collaborated in a nationwide competition project as UI/UX Designer using Figma</p>
+                        <p>• Designed the complete pitch deck and supported demo video creation</p>
+                        <p>• Explored advanced Figma features for user flows and prototypes</p>
+                        <p>• Applied design thinking to a healthcare-related solution with focus on functionality and user empathy</p>
+                      </div>
+                    </div>
+
+                    <div className="border-l-4 border-primary pl-6">
+                      <h3 className="text-lg font-semibold mb-1">Participant, Full Stack Developer</h3>
+                      <p className="text-primary font-medium mb-2 text-sm">Hackathon 16 – ICP & Fetch.ai · Aug 13 – Aug 28, 2025</p>
+                      <div className="text-muted-foreground space-y-0.5 text-sm">
+                        <p>• Built an AI agent using Fetch.ai's Python framework deployed in ICP canister</p>
+                        <p>• Developed a prototype chatbot for symptom logging, doctor appointments, and wellness support</p>
+                        <p>• Contributed to both frontend (React, TypeScript, Vite) and backend (Python, Motoko)</p>
+                        <p>• Designed pitch deck and demo video for final presentation</p>
+                        <p>• Strengthened skills in full-stack development, AI integration (Gemini CLI), teamwork, and pitching</p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -69,221 +133,118 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-16 pt-20"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-              Some Things I've Built
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
+              Projects I've Built
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A selection of my recent work spanning frontend development, AI research, and quantitative analysis.
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              A collection of my recent work in software development, AI, and emerging technologies.
             </p>
           </motion.div>
 
-          {/* Project Card Interface */}
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between gap-4">
-              
-              {/* Stacked Project Cards */}
-              <div className="flex-shrink-0">
-                <div 
-                  className="relative w-80 h-96 group cursor-pointer"
-                  onMouseEnter={() => setSelectedProject(featuredProjects[currentProjectIndex])}
-                  onWheel={(e) => {
-                    e.preventDefault();
-                    if (e.deltaY > 0) {
-                      // Scroll down - next project
-                      setCurrentProjectIndex((prev) => (prev + 1) % featuredProjects.length);
-                    } else {
-                      // Scroll up - previous project
-                      setCurrentProjectIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
-                    }
-                  }}
+          {/* Projects List */}
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-12">
+              {featuredProjects.map((project) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                  className="space-y-6"
                 >
-                  {/* Stack of Cards */}
-                  {featuredProjects.map((project, index) => {
-                    const isActive = index === currentProjectIndex;
-                    const distanceFromActive = Math.abs(index - currentProjectIndex);
-                    const isVisible = distanceFromActive <= 2; // Show 3 cards max
-                    
-                    if (!isVisible) return null;
-
-                    return (
-                      <motion.div
-                        key={project.id}
-                        className={`absolute inset-0 transition-all duration-500 ease-out ${
-                          isActive ? 'z-30' : `z-${30 - distanceFromActive}`
-                        }`}
-                        style={{
-                          transform: `translateY(${distanceFromActive * -16}px) rotate(${isActive ? 0 : (index % 2 === 0 ? -3 : 3)}deg) scale(${1 - distanceFromActive * 0.08})`,
-                          transformOrigin: 'center bottom'
-                        }}
-                        animate={{
-                          y: distanceFromActive * -16,
-                          rotate: isActive ? 0 : (index % 2 === 0 ? -3 : 3),
-                          scale: 1 - distanceFromActive * 0.08,
-                        }}
-                        transition={{ duration: 0.5, ease: "easeOut" }}
-                      >
-                        <div className={`w-full h-full rounded-3xl overflow-hidden border transition-all duration-300 ${
-                          isActive 
-                            ? 'bg-gradient-to-br from-blue-100 to-purple-100 border-blue-200/30 shadow-2xl group-hover:shadow-2xl group-hover:scale-105' 
-                            : distanceFromActive === 1 
-                              ? 'bg-gradient-to-br from-gray-300 to-gray-400 border-gray-400/60 shadow-xl' 
-                              : 'bg-gradient-to-br from-gray-400 to-gray-500 border-gray-500/70 shadow-2xl'
-                        }`}>
-                          
-                          {/* Card Header */}
-                          <div className="px-6 pt-6 pb-2">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-sm font-medium text-gray-600">
-                                {project.category}
-                              </span>
-                              <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                                isActive ? 'bg-blue-500' : distanceFromActive === 1 ? 'bg-gray-500' : 'bg-gray-600'
-                              }`}>
-                                <span className="text-white text-xs font-bold">{index + 1}</span>
-                              </div>
-                            </div>
-                            <h3 className={`text-2xl font-bold mb-1 ${
-                              isActive ? 'text-gray-900' : distanceFromActive === 1 ? 'text-gray-700' : 'text-gray-600'
-                            }`}>
-                              {project.title}
-                            </h3>
-                          </div>
-
-                          {/* Card Content - Only show for active card */}
-                          {isActive && (
-                            <div className="px-6 flex-1">
-                              <div className="space-y-3">
-                                {project.tags?.slice(0, 4).map((tag, tagIndex) => (
-                                  <div key={tagIndex} className="flex items-center space-x-3">
-                                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                    <span className="text-gray-800 font-medium text-sm">{tag}</span>
-                                  </div>
-                                ))}
-                                {project.tags?.length > 4 && (
-                                  <div className="flex items-center space-x-3">
-                                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                                    <span className="text-gray-600 text-sm font-medium">
-                                      +{project.tags.length - 4} more technologies
-                                    </span>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Card Footer - Only show for active card */}
-                          {isActive && (
-                            <div className="px-6 pb-6 pt-4">
-                              <div className="text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                                Hover to see details • Scroll to navigate
-                              </div>
-                            </div>
-                          )}
+                  <div className="mb-8">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="text-sm text-muted-foreground mb-1 uppercase tracking-wide font-medium">
+                          {project.date}
                         </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-                
-                {/* Navigation Dots */}
-                <div className="flex justify-center mt-6 gap-2">
-                  {featuredProjects.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentProjectIndex(index)}
-                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                        index === currentProjectIndex 
-                          ? 'bg-primary w-8' 
-                          : 'bg-gray-300 hover:bg-gray-400'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Project Details Panel */}
-              <div className="flex-1 max-w-lg">
-                <AnimatePresence mode="wait">
-                  {selectedProject && (
-                    <motion.div
-                      key={selectedProject.id}
-                      initial={{ opacity: 0, x: 30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -30 }}
-                      transition={{ duration: 0.3 }}
-                      className="space-y-6"
-                    >
-                      {/* Project Header - Professional Layout */}
-                      <div className="mb-8">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex-1">
-                            <div className="text-sm text-muted-foreground mb-1 uppercase tracking-wide font-medium">
-                              2024 — PRESENT
-                            </div>
-                            <h2 className="text-2xl font-bold text-foreground mb-2 flex items-center gap-2">
-                              {selectedProject.title}
-                              <ArrowRight size={20} className="text-primary rotate-45" />
-                            </h2>
-                          </div>
-                        </div>
-                        
-                        <p className="text-muted-foreground leading-relaxed mb-6">
-                          {selectedProject.description}
-                        </p>
-
-                        {/* Tech Stack - Horizontal Layout */}
-                        <div className="flex flex-wrap gap-3">
-                          {selectedProject.tags.slice(0, 4).map((tag, index) => (
-                            <span 
-                              key={index}
-                              className="px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20 hover:bg-primary/20 transition-colors"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Project Links - Minimal Style */}
-                        <div className="flex gap-4 pt-6">
-                          {selectedProject.links.repo && (
-                            <a 
-                              href={selectedProject.links.repo} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
-                            >
-                              <Github size={16} />
-                              View Code
-                            </a>
-                          )}
-                          {selectedProject.links.live && (
-                            <a 
-                              href={selectedProject.links.live} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors text-sm font-medium"
-                            >
-                              <ExternalLink size={16} />
-                              Live Demo
-                            </a>
-                          )}
-                        </div>
+                        <h2 className="text-2xl font-bold text-foreground mb-2">
+                          {project.title}
+                        </h2>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                
-                {/* Default State */}
-                {!selectedProject && (
-                  <div className="flex items-center justify-center h-64 text-muted-foreground">
-                    <p className="text-lg">Hover over the card to see project details</p>
-                  </div>
-                )}
-              </div>
-            </div>
+                    </div>
+                    
+                    <p className="text-muted-foreground leading-relaxed mb-6">
+                      {project.description}
+                    </p>
 
+                    {/* Tech Stack */}
+                    <div className="flex flex-wrap gap-3 mb-6">
+                      {project.tags.slice(0, 6).map((tag, index) => (
+                        <span 
+                          key={index}
+                          className="px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20 hover:bg-primary/20 transition-colors"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Project Links */}
+                    <div className="flex flex-wrap gap-4">
+                      {project.links.repo && (
+                        <a 
+                          href={project.links.repo} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                        >
+                          <Github size={16} />
+                          View Code
+                        </a>
+                      )}
+                      {project.links.live && (
+                        <a 
+                          href={project.links.live} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors text-sm font-medium"
+                        >
+                          <ExternalLink size={16} />
+                          Live Demo
+                        </a>
+                      )}
+                      {project.links.pitch_deck && (
+                        <a 
+                          href={project.links.pitch_deck} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                        >
+                          <FileText size={16} />
+                          Pitch Deck
+                        </a>
+                      )}
+                      {project.links.demo_video && (
+                        <a 
+                          href={project.links.demo_video} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                        >
+                          <Play size={16} />
+                          Demo Video
+                        </a>
+                      )}
+                      {project.links.prototype && (
+                        <a 
+                          href={project.links.prototype} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                        >
+                          <Figma size={16} />
+                          Prototype
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           <motion.div
