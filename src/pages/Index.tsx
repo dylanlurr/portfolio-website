@@ -67,7 +67,7 @@ const Index = () => {
                   viewport={{ once: true }}
                 >
                   <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-                    Skills & Experience
+                    Experience
                   </h2>
                   <p className="text-lg text-muted-foreground">
                     My professional and academic journey in technology and development.
@@ -384,6 +384,49 @@ const Index = () => {
             viewport={{ once: true }}
             className="text-center mt-16"
           >
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="snap-start min-h-screen py-20 relative flex items-center">
+        <div className="container mx-auto px-6 w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
+              My Technical Skills
+            </h2>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              A selection of technologies and tools I'm proficient with.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="max-w-7xl mx-auto"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+              <div className="md:col-span-3 bg-[rgb(237,255,252)] rounded-2xl p-8 h-60">
+                {/* Content for "Built-In Team Chat" will go here */}
+              </div>
+              <div className="md:col-span-2 bg-[rgb(237,255,252)] rounded-2xl p-8 h-60">
+                {/* Content for "Task Assignment" will go here */}
+              </div>
+              <div className="md:col-span-2 bg-[rgb(237,255,252)] rounded-2xl p-8 h-60">
+                {/* Content for "Real-Time Scheduling" will go here */}
+              </div>
+              <div className="md:col-span-3 bg-[rgb(237,255,252)] rounded-2xl p-8 h-60">
+                {/* Content for "Progress Tracking" will go here */}
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
