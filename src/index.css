@@ -194,6 +194,11 @@
     background-size: 200% 200%;
     animation: gradient-shift 3s ease infinite;
   }
+
+  /* Contact Glow Pulse Animation */
+  .contact-glow-pulse {
+    animation: contact-glow-pulse 4s ease-in-out forwards;
+  }
 }
 
 @layer utilities {
@@ -264,6 +269,25 @@
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.5; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes contact-glow-pulse {
+  0% { 
+    color: currentColor;
+    opacity: 1;
+  }
+  10% { 
+    color: #00ffff;
+    opacity: 1;
+  }
+  90% { 
+    color: #00ffff;
+    opacity: 1;
+  }
+  100% { 
+    color: currentColor;
+    opacity: 1;
+  }
 }
 
 /* Reduced Motion */

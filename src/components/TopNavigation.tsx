@@ -1,16 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useContactGlow } from '@/contexts/ContactGlowContext';
 
 export const TopNavigation = () => {
   const [activeSection, setActiveSection] = useState('about');
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const { triggerGlow } = useContactGlow();
 
   const navItems = [
     { id: 'about', label: 'About Me' },
     { id: 'experience', label: 'Experience' },
-    { id: 'work', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
+    { id: 'work', label: 'Projects' },
     { id: 'contact', label: 'Contact Me' }
   ];
 
@@ -19,6 +21,11 @@ export const TopNavigation = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
       setActiveSection(sectionId);
+    }
+    
+    // Trigger glow effect when Contact Me is clicked
+    if (sectionId === 'contact') {
+      triggerGlow();
     }
   };
 
@@ -34,42 +41,29 @@ export const TopNavigation = () => {
       lastScrollY.current = currentScrollY;
 
       const sections = navItems.map(item => item.id);
-      const viewportHeight = window.innerHeight;
-      
-      // Find which section is most visible in the viewport
-      let activeSection = sections[0];
-      let maxVisibility = 0;
+      const offset = window.innerHeight * 0.4;
 
-      sections.forEach(sectionId => {
+      let currentActiveSection = '';
+      for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          const elementTop = rect.top;
-          const elementBottom = rect.bottom;
-          
-          // Calculate how much of the section is visible
-          const visibleTop = Math.max(0, -elementTop);
-          const visibleBottom = Math.min(viewportHeight, elementBottom);
-          const visibleHeight = Math.max(0, visibleBottom - Math.max(0, elementTop));
-          
-          // Calculate visibility percentage
-          const visibility = visibleHeight / viewportHeight;
-          
-          // Section is considered active if it's more than 50% visible
-          if (visibility > 0.5 && visibility > maxVisibility) {
-            maxVisibility = visibility;
-            activeSection = sectionId;
-          }
+        if (element && element.offsetTop <= currentScrollY + offset) {
+          currentActiveSection = sectionId;
         }
-      });
+      }
 
-      setActiveSection(activeSection);
+      const body = document.body;
+      const html = document.documentElement;
+      const docHeight = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
+      if (window.innerHeight + window.scrollY >= docHeight - 10) {
+          currentActiveSection = sections[sections.length - 1];
+      }
+
+      setActiveSection(currentActiveSection || sections[0]);
     };
 
-    // Initial call to set the correct section on load
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-    
-    window.addEventListener('scroll', handleScroll);
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
