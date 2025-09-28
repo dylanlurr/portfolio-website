@@ -197,7 +197,7 @@
 
   /* Contact Glow Pulse Animation */
   .contact-glow-pulse {
-    animation: contact-glow-pulse 4s ease-in-out forwards;
+    animation: contact-glow-pulse 2.5s ease-in-out infinite;
   }
 }
 
@@ -272,21 +272,13 @@
 }
 
 @keyframes contact-glow-pulse {
-  0% { 
-    color: currentColor;
+  0%, 100% { 
+    filter: drop-shadow(0 0 25px currentColor);
     opacity: 1;
   }
-  10% { 
-    color: #00ffff;
-    opacity: 1;
-  }
-  90% { 
-    color: #00ffff;
-    opacity: 1;
-  }
-  100% { 
-    color: currentColor;
-    opacity: 1;
+  50% { 
+    filter: drop-shadow(0 0 50px currentColor);
+    opacity: 0.8;
   }
 }
 
