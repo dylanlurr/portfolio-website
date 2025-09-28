@@ -188,14 +188,14 @@ const Index = () => {
                       <div className="flex gap-4 mb-6">
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/medivio/med3.jpeg" 
+                            src="/project-images/medivio/med3.jpeg" 
                             alt="MediVio Interface 1"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/medivio/med4.jpeg" 
+                            src="/project-images/medivio/med4.jpeg" 
                             alt="MediVio Interface 2"
                             className="w-full h-full object-cover"
                           />
@@ -207,28 +207,28 @@ const Index = () => {
                       <div className="flex gap-4 mb-6">
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/meth/meth1.jpeg" 
+                            src="/project-images/meth/meth1.jpeg" 
                             alt="Meth AI Interface 1"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/meth/meth2.jpeg" 
+                            src="/project-images/meth/meth2.jpeg" 
                             alt="Meth AI Interface 2"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/meth/meth3.jpeg" 
+                            src="/project-images/meth/meth3.jpeg" 
                             alt="Meth AI Interface 3"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/meth/meth4.jpeg" 
+                            src="/project-images/meth/meth4.jpeg" 
                             alt="Meth AI Interface 4"
                             className="w-full h-full object-cover"
                           />
@@ -240,28 +240,28 @@ const Index = () => {
                       <div className="flex gap-4 mb-6">
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/iris/iris1.jpeg" 
+                            src="/project-images/iris/iris1.jpeg" 
                             alt="IRIS App Interface 1"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/iris/iris2.jpeg" 
+                            src="/project-images/iris/iris2.jpeg" 
                             alt="IRIS App Interface 2"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/iris/iris3.jpeg" 
+                            src="/project-images/iris/iris3.jpeg" 
                             alt="IRIS App Interface 3"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/iris/iris4.jpeg" 
+                            src="/project-images/iris/iris4.jpeg" 
                             alt="IRIS App Interface 4"
                             className="w-full h-full object-cover"
                           />
@@ -273,28 +273,28 @@ const Index = () => {
                       <div className="flex gap-4 mb-6">
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/cura/cura1.jpeg" 
+                            src="/project-images/cura/cura1.jpeg" 
                             alt="Cura Health Platform 1"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/cura/cura2.jpeg" 
+                            src="/project-images/cura/cura2.jpeg" 
                             alt="Cura Health Platform 2"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/cura/cura3.jpeg" 
+                            src="/project-images/cura/cura3.jpeg" 
                             alt="Cura Health Platform 3"
                             className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="w-64 h-40 rounded-xl overflow-hidden bg-muted/20">
                           <img 
-                            src="/src/assets/project-images/cura/cura4.jpeg" 
+                            src="/project-images/cura/cura4.jpeg" 
                             alt="Cura Health Platform 4"
                             className="w-full h-full object-cover"
                           />
