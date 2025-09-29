@@ -17,15 +17,22 @@ export const TopNavigation = () => {
   ];
 
   const scrollToSection = (sectionId: string) => {
+    // Special handling for contact section (doesn't exist on page)
+    if (sectionId === 'contact') {
+      triggerGlow();
+      setActiveSection('contact');
+      // Scroll to bottom of the page or work section
+      const workSection = document.getElementById('work');
+      if (workSection) {
+        workSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
       setActiveSection(sectionId);
-    }
-    
-    // Trigger glow effect when Contact Me is clicked
-    if (sectionId === 'contact') {
-      triggerGlow();
     }
   };
 
@@ -40,30 +47,38 @@ export const TopNavigation = () => {
       }
       lastScrollY.current = currentScrollY;
 
-      const sections = navItems.map(item => item.id);
-      const offset = window.innerHeight * 0.4;
+      // Only update active section if we've scrolled more than 50px from top
+      if (currentScrollY > 50) {
+        // Only check sections that actually exist on the page
+        const sectionsToCheck = ['about', 'experience', 'skills', 'work'];
+        const offset = window.innerHeight * 0.4;
 
-      let currentActiveSection = '';
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element && element.offsetTop <= currentScrollY + offset) {
-          currentActiveSection = sectionId;
+        let currentActiveSection = 'about'; // Default to about
+        for (const sectionId of sectionsToCheck) {
+          const element = document.getElementById(sectionId);
+          if (element && element.offsetTop <= currentScrollY + offset) {
+            currentActiveSection = sectionId;
+          }
         }
-      }
 
-      const body = document.body;
-      const html = document.documentElement;
-      const docHeight = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
-      if (window.innerHeight + window.scrollY >= docHeight - 10) {
-          currentActiveSection = sections[sections.length - 1];
-      }
+        // Check if we're at the bottom of the page
+        const body = document.body;
+        const html = document.documentElement;
+        const docHeight = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
+        if (window.innerHeight + window.scrollY >= docHeight - 100) {
+            currentActiveSection = 'work'; // Last actual section
+        }
 
-      setActiveSection(currentActiveSection || sections[0]);
+        setActiveSection(currentActiveSection);
+      } else {
+        // When at the top of the page, always show "About Me" as active
+        setActiveSection('about');
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
+    // Don't call handleScroll immediately to preserve initial "about" state
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
