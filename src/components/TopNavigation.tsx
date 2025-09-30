@@ -21,11 +21,11 @@ export const TopNavigation = () => {
     if (sectionId === 'contact') {
       triggerGlow();
       setActiveSection('contact');
-      // Scroll to bottom of the page or work section
-      const workSection = document.getElementById('work');
-      if (workSection) {
-        workSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      // Scroll to bottom of the page to make the contact icons more visible
+      window.scrollTo({ 
+        top: document.body.scrollHeight, 
+        behavior: 'smooth' 
+      });
       return;
     }
 

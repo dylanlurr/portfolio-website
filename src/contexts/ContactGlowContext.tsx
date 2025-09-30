@@ -22,11 +22,9 @@ interface ContactGlowProviderProps {
 export const ContactGlowProvider: React.FC<ContactGlowProviderProps> = ({ children }) => {
   const [isGlowing, setIsGlowing] = useState(false);
 
-  const triggerGlow = () => {
+    const triggerGlow = () => {
     setIsGlowing(true);
-    setTimeout(() => {
-      setIsGlowing(false);
-    }, 3000); // Glow for 3 seconds
+    setTimeout(() => setIsGlowing(false), 3000); // 2 seconds
   };
 
   return (

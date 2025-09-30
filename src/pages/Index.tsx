@@ -149,7 +149,7 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-12 pt-20"
+            className="text-center mb-12 pt-12"
           >
             <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
               Projects I've Built
