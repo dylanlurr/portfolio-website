@@ -96,6 +96,10 @@
   }
 }
 
+.zoomed-out {
+  zoom: 0.9;
+}
+
 @layer components {
   /* Glass Morphism Cards */
   .glass-card {
