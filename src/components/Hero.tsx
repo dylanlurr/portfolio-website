@@ -6,7 +6,7 @@ import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 
 export const Hero = () => {
   return (
-    <section id="about" className="min-h-screen relative max-w-7xl mx-auto px-8 lg:px-12 xl:px-16 pt-8 lg:pt-12 flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16">
+    <section id="about" className="min-h-screen relative max-w-5xl mx-auto px-8 lg:px-12 xl:px-16 pt-4 lg:pt-8 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
       {/* Top Navigation */}
       <TopNavigation />
         
@@ -38,7 +38,7 @@ export const Hero = () => {
             </motion.h2>
             
             <motion.p 
-              className="text-xs lg:text-sm text-muted-foreground max-w-md"
+              className="text-[10px] lg:text-xs text-muted-foreground max-w-md"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}

@@ -84,20 +84,19 @@ export const TopNavigation = () => {
 
   return (
     <motion.div 
-      className="fixed top-7 left-0 right-0 z-50 flex justify-center"
+      className="fixed top-6 left-0 right-0 z-50 flex justify-center"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
       transition={{ duration: 0.35, ease: 'easeInOut' }}
     >
-      <nav className="bg-card/90 backdrop-blur-strong rounded-full px-8 py-2.5 glass-card">
-        <div className="flex items-center space-x-8">
+      <nav className="bg-card/90 backdrop-blur-strong rounded-full px-6 py-2 glass-card">
+        <div className="flex items-center space-x-6">
           {/* Navigation Items */}
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
-                activeSection === item.id
+              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${                activeSection === item.id
                   ? 'text-green-400'
                   : 'text-foreground hover:text-green-400'
               }`}

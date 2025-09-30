@@ -57,36 +57,36 @@ const Index = () => {
       <section id="experience" className="snap-start min-h-screen py-20 relative flex items-center">
         <div className="container mx-auto px-6 w-full">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-center gap-28">
+            <div className="flex items-center justify-center gap-16">
               
               {/* Left Side - Title and Description */}
-              <div className="flex-shrink-0 w-80">
+              <div className="flex-shrink-0 w-64">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
                   viewport={{ once: true }}
                 >
-                  <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                  <h2 className="text-xl lg:text-2xl xl:text-3xl font-display font-bold tracking-tight leading-tight mb-3">
                     Experience
                   </h2>
-                  <p className="text-lg text-muted-foreground">
-                    My professional and academic journey in technology and development.
+                  <p className="text-xs lg:text-sm text-muted-foreground">
+                    My academic journey and key project experiences in technology.
                   </p>
                 </motion.div>
               </div>
 
               {/* Right Side - Experience List */}
-              <div className="flex-2 max-w-3xl">
+              <div className="flex-2 max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.2 }}
                   viewport={{ once: true }}
                 >
-                  <div className="space-y-6">
-                    <div className="border-l-4 border-primary pl-6">
-                      <h3 className="text-lg font-semibold mb-1">Computer Science Student</h3>
+                  <div className="space-y-5">
+                    <div className="border-l-2 border-primary pl-4">
+                      <h3 className="text-base font-medium mb-1">Computer Science Student</h3>
                       <p className="text-primary font-medium mb-2 text-sm">BINUS University · Sep 2023 – Present</p>
                       <div className="text-muted-foreground space-y-0.5 text-sm">
                         <p>• Pursuing a degree in Computer Science with a specialization in Artificial Intelligence</p>
@@ -95,8 +95,8 @@ const Index = () => {
                       </div>
                     </div>
 
-                    <div className="border-l-4 border-primary pl-6">
-                      <h3 className="text-lg font-semibold mb-1">Figma UI/UX Designer, Pitch Deck Designer</h3>
+                    <div className="border-l-2 border-primary pl-4">
+                      <h3 className="text-base font-medium mb-1">Figma UI/UX Designer, Pitch Deck Designer</h3>
                       <p className="text-primary font-medium mb-2 text-sm">Pekan IT 2024 – Unsika University · Jul 2024 – Sep 2024</p>
                       <div className="text-muted-foreground space-y-0.5 text-sm">
                         <p>• Collaborated in a nationwide competition project as UI/UX Designer using Figma</p>
@@ -106,8 +106,8 @@ const Index = () => {
                       </div>
                     </div>
 
-                    <div className="border-l-4 border-primary pl-6">
-                      <h3 className="text-lg font-semibold mb-1">Participant, Full Stack Developer</h3>
+                    <div className="border-l-2 border-primary pl-4">
+                      <h3 className="text-base font-medium mb-1">Participant, Full Stack Developer</h3>
                       <p className="text-primary font-medium mb-2 text-sm">Hackathon 16 – ICP & Fetch.ai · Aug 13 – Aug 28, 2025</p>
                       <div className="text-muted-foreground space-y-0.5 text-sm">
                         <p>• Built an AI agent using Fetch.ai's Python framework deployed in ICP canister</p>
