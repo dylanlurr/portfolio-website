@@ -12,6 +12,10 @@ export interface Project {
     live?: string;
     repo?: string;
     case_study?: string;
+    pitch_deck?: string;
+    demo_video?: string;
+    prototype?: string;
+    buidl?: string;
   };
   featured?: boolean;
   category: 'frontend' | 'ai' | 'quant' | 'fullstack';
@@ -20,115 +24,87 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'ai-trading-platform',
-    title: 'AI-Powered Trading Dashboard',
-    description: 'Real-time cryptocurrency trading platform with ML-driven market analysis, sentiment tracking, and automated trading strategies.',
-    image: '/src/assets/ai-trading-platform.jpg',
-    tags: ['React', 'TypeScript', 'Python', 'TensorFlow', 'WebSocket', 'D3.js'],
+    id: 'medivio',
+    title: 'MediVio',
+    description: 'A comprehensive digital health platform developed by Team ReViLan that addresses fragmented healthcare services through AI camera diagnostics, online consultations, digital medical records, and vaccination management. Features hospital reservations and emergency services, creating a holistic health ecosystem with a SUS score of 78 (Good to Excellent) while supporting Indonesia\'s digital healthcare adoption and UN SDGs.',
+    image: '/project-images/medivio/med3.jpeg',
+    tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Canva', 'Video Editing', 'Healthcare'],
     metrics: [
-      { label: 'Accuracy', value: '+92%' },
-      { label: 'Latency', value: '<50ms' },
-      { label: 'ROI', value: '+34%' }
+      { label: 'SUS Score', value: '78/100' },
+      { label: 'Rating', value: 'Good to Excellent' },
+      { label: 'Year', value: '2024' }
     ],
     links: {
-      live: 'https://demo.trading-ai.com',
-      repo: 'https://github.com/dylanlorrenzo/ai-trading',
-      case_study: '/work/ai-trading-platform'
+      case_study: '/work/medivio',
+      pitch_deck: 'https://www.canva.com/design/DAGOpzeSjnw/R51MuV78NtoaZccAXcC0Kg/view?utm_content=DAGOpzeSjnw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he7e1455bd9',
+      demo_video: 'https://www.youtube.com/watch?v=bMaId0j2i7M',
+      prototype: 'https://www.figma.com/proto/5jOL4j4Oo8NLLhnxa9MKGk/HighFidelity_Medivio_TeamReViLan?node-id=0-1&t=BWVBZQQYtvX45soo-1'
     },
     featured: true,
-    category: 'ai',
-    date: '2024'
-  },
-  {
-    id: 'portfolio-optimizer',
-    title: 'Quantitative Portfolio Optimizer',
-    description: 'Modern portfolio theory implementation with risk analysis, Monte Carlo simulations, and real-time market data integration.',
-    image: '/src/assets/portfolio-optimizer.jpg',
-    tags: ['Python', 'NumPy', 'Pandas', 'Next.js', 'D3.js', 'PostgreSQL'],
-    metrics: [
-      { label: 'Sharpe Ratio', value: '2.4' },
-      { label: 'Volatility', value: '-23%' },
-      { label: 'Max Drawdown', value: '8.2%' }
-    ],
-    links: {
-      live: 'https://portfolio-optimizer.demo.com',
-      repo: 'https://github.com/dylanlorrenzo/portfolio-optimizer',
-      case_study: '/work/portfolio-optimizer'
-    },
-    featured: true,
-    category: 'quant',
-    date: '2024'
-  },
-  {
-    id: 'neural-style-transfer',
-    title: 'Neural Style Transfer App',
-    description: 'Web application for artistic style transfer using deep learning, featuring real-time processing and custom model training.',
-    image: '/src/assets/neural-style-transfer.jpg',
-    tags: ['PyTorch', 'FastAPI', 'React', 'WebGL', 'Docker', 'AWS'],
-    metrics: [
-      { label: 'Process Time', value: '3.2s' },
-      { label: 'Model Size', value: '12MB' },
-      { label: 'Accuracy', value: '94%' }
-    ],
-    links: {
-      live: 'https://neural-style.demo.com',
-      repo: 'https://github.com/dylanlorrenzo/neural-style-transfer',
-      case_study: '/work/neural-style-transfer'
-    },
-    featured: true,
-    category: 'ai',
-    date: '2024'
-  },
-  {
-    id: 'realtime-collaboration',
-    title: 'Real-time Collaboration Platform',
-    description: 'Collaborative workspace with live document editing, video conferencing, and project management features.',
-    image: '/src/assets/realtime-collaboration.jpg',
-    tags: ['Next.js', 'Socket.io', 'MongoDB', 'WebRTC', 'Redis', 'TypeScript'],
-    metrics: [
-      { label: 'Users', value: '1000+' },
-      { label: 'Uptime', value: '99.9%' },
-      { label: 'Latency', value: '<100ms' }
-    ],
-    links: {
-      live: 'https://collab-platform.demo.com',
-      repo: 'https://github.com/dylanlorrenzo/realtime-collab',
-      case_study: '/work/realtime-collaboration'
-    },
-    category: 'fullstack',
-    date: '2023'
-  },
-  {
-    id: 'ml-anomaly-detection',
-    title: 'ML Anomaly Detection System',
-    description: 'Automated anomaly detection system for financial transactions using ensemble methods and real-time monitoring.',
-    image: '/src/assets/ml-anomaly-detection.jpg',
-    tags: ['Python', 'Scikit-learn', 'Kafka', 'Elasticsearch', 'Grafana', 'Docker'],
-    metrics: [
-      { label: 'Precision', value: '96.5%' },
-      { label: 'Recall', value: '93.2%' },
-      { label: 'False Positives', value: '<2%' }
-    ],
-    links: {
-      repo: 'https://github.com/dylanlorrenzo/anomaly-detection',
-      case_study: '/work/ml-anomaly-detection'
-    },
-    category: 'ai',
-    date: '2023'
-  },
-  {
-    id: 'interactive-data-viz',
-    title: 'Interactive Data Visualization',
-    description: 'Dynamic dashboard for exploring complex datasets with custom charts, filters, and real-time updates.',
-    image: '/src/assets/interactive-data-viz.jpg',
-    tags: ['D3.js', 'React', 'TypeScript', 'WebGL', 'Observable', 'Vite'],
-    links: {
-      live: 'https://data-viz.demo.com',
-      repo: 'https://github.com/dylanlorrenzo/data-visualization',
-      case_study: '/work/interactive-data-viz'
-    },
     category: 'frontend',
-    date: '2023'
+    date: '2024'
+  },
+  {
+    id: 'meth-math-solver',
+    title: 'Meth',
+    description: 'A machine learning project that assists students in solving handwritten mathematical problems through intelligent, step-by-step solutions. Combines computer vision and symbolic computation using CNN for symbol recognition, OCR for text conversion, and SymPy for computation. Addresses learning challenges in Indonesian mathematics education by providing interactive problem-solving support for arithmetic, algebra, and geometry.',
+    image: '/project-images/meth/meth1.jpeg',
+    tags: ['Python', 'CNN', 'OCR', 'SymPy', 'Machine Learning', 'Computer Vision', 'Education'],
+    metrics: [
+      { label: 'Topics', value: 'Arithmetic, Algebra, Geometry' },
+      { label: 'Technology', value: 'CNN + OCR + SymPy' },
+      { label: 'Year', value: '2025' }
+    ],
+    links: {
+      repo: 'https://github.com/ve11yn/Meth',
+      pitch_deck: 'https://www.canva.com/design/DAGpxxWvnYw/rHnpesbghYCBDjO8KVP1Pg/view?utm_content=DAGpxxWvnYw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h8c5ec079e5',
+      demo_video: 'https://drive.google.com/file/d/1R9pDKK5SaYBscGYFUVyHz0iMV-KAwC8a/view'
+    },
+    featured: true,
+    category: 'ai',
+    date: '2025'
+  },
+  {
+    id: 'iris-recognition-app',
+    title: 'IRIS (Innovative Recognition for Impaired Sights)',
+    description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
+    image: '/project-images/iris/iris1.jpeg',
+    tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
+    metrics: [
+      { label: 'Target Users', value: 'Elderly & Visually Impaired' },
+      { label: 'Device Support', value: 'Low-to-Mid Range Android' },
+      { label: 'Year', value: '2025' }
+    ],
+    links: {
+      repo: 'https://github.com/valentypo/iris_application',
+      pitch_deck: 'https://pitch.com/v/iris-pitchdeck-6bpi4u',
+      demo_video: 'https://drive.google.com/file/d/1wqCd9k1_z7zeduwQUfpjJzqOxzsBXKPb/view',
+      prototype: 'https://www.figma.com/proto/AdBe2I15p1w9XObygvsebZ/I.R.I.S?node-id=0-1&t=mo4E3GJak2VP6FP0-1'
+    },
+    featured: true,
+    category: 'ai',
+    date: '2025'
+  },
+  {
+    id: 'cura-web3-health',
+    title: 'Cura',
+    description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
+    image: '/project-images/cura/cura1.jpeg',
+    tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
+    metrics: [
+      { label: 'Architecture', value: 'Multi-Agent Web3' },
+      { label: 'Focus', value: 'Healthcare Accessibility' },
+      { label: 'Year', value: '2024' }
+    ],
+    links: {
+      repo: 'https://github.com/Jaliem/monkeysicp',
+      pitch_deck: 'https://www.canva.com/design/DAGw0ZQLx2M/AYmBFyvqojyDZB991JCx1Q/view?utm_content=DAGw0ZQLx2M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h882408de20',
+      demo_video: 'https://youtu.be/vHCXjr8FobY',
+      buidl: 'https://dorahacks.io/buidl/31744'
+    },
+    featured: true,
+    category: 'fullstack',
+    date: '2024'
   }
 ];
 
