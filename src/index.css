@@ -4,44 +4,33 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hyperliquid-inspired Design System */
+/* Plasma-inspired Design System */
 @layer base {
   :root {
-    --background: 200 25% 7%;
-    --foreground: 0 0% 100%;
-    --card: 200 25% 12%;
-    --card-foreground: 0 0% 100%;
-    --popover: 200 25% 7%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 150 100% 68%;
-    --primary-foreground: 200 25% 7%;
-    --secondary: 200 25% 12%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 200 25% 20%;
-    --muted-foreground: 0 0% 70%;
-    --accent: 150 100% 68%;
-    --accent-foreground: 200 25% 7%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 160 60% 50%;
-    --input: 200 25% 12%;
-    --ring: 150 100% 68%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 10%;
     --radius: 0.5rem;
     
-    /* Glow & Bloom Effects */
-    --glow-primary: 0 0 24px hsl(var(--primary) / 0.35);
-    --glow-teal: 0 0 32px hsl(var(--accent-teal) / 0.25);
-    --glow-soft: 0 0 40px hsl(var(--accent-cyan) / 0.15);
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8), hsl(var(--primary) / 0.6));
-    --gradient-mesh: radial-gradient(circle at 20% 80%, hsl(var(--accent-teal) / 0.3) 0%, transparent 50%), 
-                     radial-gradient(circle at 80% 20%, hsl(var(--accent-blue) / 0.3) 0%, transparent 50%),
-                     radial-gradient(circle at 40% 40%, hsl(var(--accent-cyan) / 0.2) 0%, transparent 50%);
-    
     /* Typography Scales */
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
     
     /* Animation Curves */
     --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -97,119 +86,19 @@
 }
 
 @layer components {
-  /* Glass Morphism Cards */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 
-      inset 0 0 0 1px rgba(255, 255, 255, 0.03),
-      var(--glow-soft);
-    transition: all 0.3s var(--ease-smooth);
+  /* Clean Cards */
+  .clean-card {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
-  .glass-card:hover {
-    transform: translateY(-2px);
-    border-color: hsl(var(--surface-border));
-    box-shadow: 
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      var(--glow-primary);
+  .clean-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
   }
   
-  /* Magnetic Button Effect */
-  .magnetic-button {
-    position: relative;
-    transition: transform 0.3s var(--ease-magnetic);
-    cursor: pointer;
-  }
-  
-  .magnetic-button::before {
-    content: '';
-    position: absolute;
-    inset: -20px;
-    pointer-events: none;
-  }
-  
-  /* Grid Overlay */
-  .grid-overlay {
-    background-image: 
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask: radial-gradient(circle at center, transparent 0%, black 100%);
-  }
-  
-  /* Scanline Animation */
-  .scanline {
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .scanline::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.02),
-      transparent
-    );
-    animation: scanline 12s ease-in-out infinite;
-  }
-  
-  /* Luminous Text Effect */
-    .text-glow {
-      text-shadow: 0 0 20px hsl(var(--accent-cyan) / 0.5);
-    }
-  
-    .background-blobs {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: -1;
-    }
-  
-    .background-blobs::before, .background-blobs::after {
-      content: '';
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: blob-animation 20s infinite alternate;
-    }
-  
-    .background-blobs::after {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, hsl(var(--primary) / 0.05) 0%, transparent 70%);
-      animation-duration: 30s;
-      animation-delay: -10s;
-    }
-  
-    @keyframes blob-animation {
-      0% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(200px, 100px) scale(1.2); }
-      50% { transform: translate(100px, -200px) scale(0.8); }
-      75% { transform: translate(-200px, 100px) scale(1.1); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-  
-    /* Gradient Text */  .gradient-text {
-    background: var(--gradient-primary);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 200% 200%;
-    animation: gradient-shift 3s ease infinite;
-  }
 
   /* Contact Glow Pulse Animation */
   .contact-glow-pulse {
@@ -232,18 +121,6 @@
 }
 
 @layer utilities {
-  /* Custom Shadows */
-  .shadow-glow-sm { box-shadow: var(--glow-soft); }
-  .shadow-glow { box-shadow: var(--glow-primary); }
-  .shadow-glow-lg { box-shadow: var(--glow-teal); }
-  
-  /* Backdrop Blur Utilities */
-  .backdrop-blur-glass { backdrop-filter: blur(16px); }
-  .backdrop-blur-strong { backdrop-filter: blur(24px); }
-  
-  /* Mesh Gradient Background */
-  .bg-mesh { background: var(--gradient-mesh); }
-  
   /* Container Utilities */
   .container-narrow { max-width: 64rem; }
   .container-wide { max-width: 90rem; }

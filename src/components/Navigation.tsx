@@ -1,81 +1,51 @@
-import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Menu, X, ExternalLink } from 'lucide-react';
-
-const navItems = [
-  { name: 'Home', path: '/' },
-  { name: 'Work', path: '/work' },
-  { name: 'About', path: '/about' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Contact', path: '/contact' },
-];
+import { Menu, Globe } from 'lucide-react';
+import { useState } from 'react';
 
 export const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const navItems = [
+    { name: 'Chain', path: '/work' },
+    { name: 'One', path: '/about' },
+    { name: 'Insights', path: '/blog' },
+    { name: 'Documentation', path: '/work' },
+    { name: 'FAQ', path: '/contact' },
+  ];
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'backdrop-blur-strong glass-card border-b border-surface-border' : ''
-      }`}
-    >
-      <nav className="container mx-auto px-6 py-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+      <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link 
-            to="/" 
-            className="text-xl font-display font-bold gradient-text hover:scale-105 transition-transform duration-300"
-          >
-            Dylan Lorrenzo
+          <Link to="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
+              <div className="w-3 h-3 rounded-full bg-background" />
+            </div>
+            <span className="text-xl font-display font-normal">Plasma</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`text-sm font-medium transition-all duration-300 hover:text-accent relative ${
-                  location.pathname === item.path ? 'text-accent' : 'text-foreground/80'
+                className={`text-sm font-normal transition-colors hover:text-foreground ${
+                  isActive(item.path) ? 'text-foreground' : 'text-foreground/60'
                 }`}
               >
                 {item.name}
-                {location.pathname === item.path && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-accent-teal to-accent-cyan"
-                    initial={false}
-                  />
-                )}
               </Link>
             ))}
-            
-            <Button variant="glass" size="sm" asChild>
-              <a 
-                href="mailto:wangdylanlorrenzo88@gmail.com"
-                className="flex items-center gap-2"
-              >
-                Let's Talk <ExternalLink size={14} />
-              </a>
+            <Button variant="ghost" size="icon" className="rounded-full">
+              <Globe className="h-4 w-4" />
+            </Button>
+            <Button variant="outline" className="rounded-full" size="sm">
+              Go to Dashboard →
             </Button>
           </div>
 
@@ -84,47 +54,30 @@ export const Navigation = () => {
             variant="ghost"
             size="icon"
             className="md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            <Menu className="h-6 w-6" />
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mt-4 border-t border-surface-border pt-4"
-            >
-              <div className="flex flex-col space-y-4">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`text-base font-medium transition-all duration-300 hover:text-accent ${
-                      location.pathname === item.path ? 'text-accent' : 'text-foreground/80'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                
-                <Button variant="glass" size="sm" asChild className="self-start">
-                  <a 
-                    href="mailto:wangdylanlorrenzo88@gmail.com"
-                    className="flex items-center gap-2"
-                  >
-                    Let's Talk <ExternalLink size={14} />
-                  </a>
-                </Button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </motion.header>
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden pt-4 pb-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`block py-2 text-sm font-normal transition-colors hover:text-foreground ${
+                  isActive(item.path) ? 'text-foreground' : 'text-foreground/60'
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
   );
 };

@@ -47,17 +47,15 @@ const Index = () => {
   const currentProject = featuredProjects[currentProjectIndex];
 
   return (
-    <div className="bg-background scroll-smooth snap-y snap-mandatory overflow-y-auto h-screen scrollbar-hide">
+    <div className="bg-background">
       
-      <section id="about" className="snap-start min-h-screen">
-        <Hero />
-      </section>
+      <Hero />
 
       {/* Experience Section */}
-      <section id="experience" className="snap-start min-h-screen py-20 relative flex items-center">
+      <section id="experience" className="py-24 relative bg-muted/30">
         <div className="container mx-auto px-6 w-full">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-center gap-16">
+            <div className="flex items-center justify-center gap-16 flex-col md:flex-row">
               
               {/* Left Side - Title and Description */}
               <div className="flex-shrink-0 w-64">
@@ -127,7 +125,7 @@ const Index = () => {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="snap-start min-h-screen py-20 relative flex items-center">
+      <section id="skills" className="py-24 relative">
         <div className="container mx-auto px-6 w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -142,7 +140,7 @@ const Index = () => {
       </section>
 
       {/* Featured Projects */}
-      <section id="work" className="snap-start min-h-screen py-20 relative flex items-center">
+      <section id="work" className="py-24 relative bg-muted/30">
         <div className="container mx-auto px-6 w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
