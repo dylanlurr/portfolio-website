@@ -1,111 +1,99 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useContactGlow } from '@/contexts/ContactGlowContext';
 
 export const TopNavigation = () => {
-  const [activeSection, setActiveSection] = useState('about');
-  const [hidden, setHidden] = useState(false);
-  const lastScrollY = useRef(0);
-  const { triggerGlow } = useContactGlow();
+  const [activeSection, setActiveSection] = useState('home');
 
   const navItems = [
-    { id: 'about', label: 'About Me' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'skills', label: 'Skills' },
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
     { id: 'work', label: 'Projects' },
-    { id: 'contact', label: 'Contact Me' }
+    { id: 'contact', label: 'Contact' },
   ];
 
   const scrollToSection = (sectionId: string) => {
-    // Special handling for contact section (doesn't exist on page)
-    if (sectionId === 'contact') {
-      triggerGlow();
-      setActiveSection('contact');
-      // Scroll to bottom of the page to make the contact icons more visible
-      window.scrollTo({ 
-        top: document.body.scrollHeight, 
-        behavior: 'smooth' 
-      });
-      return;
-    }
-
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(sectionId);
     }
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      if (lastScrollY.current < currentScrollY && currentScrollY > 100) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
-      lastScrollY.current = currentScrollY;
+      const scrollPosition = window.scrollY;
+      let currentActiveSection = 'home';
 
-      // Only update active section if we've scrolled more than 50px from top
-      if (currentScrollY > 50) {
-        // Only check sections that actually exist on the page
-        const sectionsToCheck = ['about', 'experience', 'skills', 'work'];
-        const offset = window.innerHeight * 0.4;
+      for (const item of navItems) {
+        const element = document.getElementById(item.id);
+        if (element) {
+          const offsetTop = element.offsetTop - 100; // Adjust offset as needed
+          const offsetHeight = element.offsetHeight;
 
-        let currentActiveSection = 'about'; // Default to about
-        for (const sectionId of sectionsToCheck) {
-          const element = document.getElementById(sectionId);
-          if (element && element.offsetTop <= currentScrollY + offset) {
-            currentActiveSection = sectionId;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            currentActiveSection = item.id;
+            break;
           }
         }
-
-        // Check if we're at the bottom of the page
-        const body = document.body;
-        const html = document.documentElement;
-        const docHeight = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
-        if (window.innerHeight + window.scrollY >= docHeight - 100) {
-            currentActiveSection = 'work'; // Last actual section
-        }
-
-        setActiveSection(currentActiveSection);
-      } else {
-        // When at the top of the page, always show "About Me" as active
-        setActiveSection('about');
       }
+      setActiveSection(currentActiveSection);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    // Don't call handleScroll immediately to preserve initial "about" state
-    
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [navItems]);
 
   return (
     <motion.div 
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center"
+      className="fixed top-2 left-0 right-0 z-50"
       initial={{ y: -100, opacity: 0 }}
-      animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
-      transition={{ duration: 0.35, ease: 'easeInOut' }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: 'easeInOut' }}
     >
-      <nav className="bg-card/90 backdrop-blur-strong rounded-full px-6 py-2 glass-card">
-        <div className="flex items-center space-x-6">
-          {/* Navigation Items */}
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 ${                activeSection === item.id
-                  ? 'text-green-400'
-                  : 'text-foreground hover:text-green-400'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </nav>
+      <header className="bg-transparent text-black">
+        <nav className="container mx-auto px-6 py-4 relative flex justify-center items-center">
+          <div className="absolute left-6 top-1/2 -translate-y-1/2">
+            <img src="/dl-logo-navbar.svg" alt="logo" className="h-12 w-20" />
+          </div>
+
+          {/* Centered Navigation Links with spacing */}
+          <div className="flex items-center space-x-8">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  scrollToSection(item.id);
+                  setActiveSection(item.id);
+                }}
+                className="relative px-3 py-2 text-sm text-black hover:text-gray-600 group"
+              >
+                <motion.span
+                  className="block"
+                  animate={{
+                    fontWeight: activeSection === item.id ? 700 : 500,
+                  }}
+                  transition={{
+                    duration: 0.3,
+                    ease: "easeInOut"
+                  }}
+                >
+                  {item.label}
+                </motion.span>
+                {activeSection === item.id && (
+                  <motion.div
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-black"
+                    layoutId="underline"
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 30
+                    }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </header>
     </motion.div>
   );
 };

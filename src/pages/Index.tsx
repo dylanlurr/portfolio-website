@@ -49,7 +49,7 @@ const Index = () => {
   return (
     <div className="bg-background scroll-smooth snap-y snap-mandatory overflow-y-auto h-screen scrollbar-hide">
       
-      <section id="about" className="snap-start min-h-screen">
+      <section id="home" className="snap-start min-h-screen">
         <Hero />
       </section>
 
