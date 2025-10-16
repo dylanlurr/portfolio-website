@@ -7,8 +7,7 @@ interface LayoutProps {
 
 export const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="bg-background min-h-screen relative">
-      <div className="background-blobs"></div>
+    <div className="bg-background min-h-screen">
       <Navigation />
       <main>{children}</main>
     </div>

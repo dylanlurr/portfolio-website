@@ -35,9 +35,9 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       viewport={{ once: true }}
       className="group"
     >
-      <div className="clean-card rounded-2xl overflow-hidden p-6 h-full flex flex-col bg-card">
+      <div className="glass-card rounded-2xl overflow-hidden p-6 h-full flex flex-col">
         {/* Project Image */}
-        <div className="relative aspect-video mb-6 rounded-xl overflow-hidden bg-muted">
+        <div className="relative aspect-video mb-6 rounded-xl overflow-hidden bg-surface-elevated">
           <img 
             src={project.image} 
             alt={project.title}
@@ -45,7 +45,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
           />
           {project.featured && (
             <div className="absolute top-4 left-4">
-              <Badge variant="default" className="bg-foreground text-background rounded-full">
+              <Badge variant="default" className="bg-accent text-background">
                 Featured
               </Badge>
             </div>
@@ -54,11 +54,11 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
         {/* Project Info */}
         <div className="flex-1 flex flex-col">
-          <h3 className="text-xl font-display font-normal mb-3 text-foreground">
+          <h3 className="text-xl font-display font-semibold mb-3 group-hover:text-accent transition-colors duration-300">
             {project.title}
           </h3>
           
-          <p className="text-foreground/70 mb-4 leading-relaxed text-sm">
+          <p className="text-muted-foreground mb-4 leading-relaxed">
             {project.description}
           </p>
 
@@ -67,7 +67,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             <div className="flex flex-wrap gap-4 mb-4">
               {project.metrics.map((metric, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-xl font-semibold text-foreground">{metric.value}</div>
+                  <div className="text-2xl font-bold text-accent">{metric.value}</div>
                   <div className="text-xs text-muted-foreground">{metric.label}</div>
                 </div>
               ))}
@@ -76,8 +76,8 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.slice(0, 4).map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs font-normal rounded-full">
+            {project.tags.map((tag) => (
+              <Badge key={tag} variant="secondary" className="text-xs">
                 {tag}
               </Badge>
             ))}
@@ -86,16 +86,16 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
           {/* Links */}
           <div className="flex flex-wrap gap-3 mt-auto">
             {project.links.case_study && (
-              <Button variant="default" size="sm" className="rounded-full" asChild>
+              <Button variant="default" size="sm" asChild>
                 <a href={project.links.case_study} className="flex items-center gap-2">
-                  Learn More
+                  Case Study
                   <ArrowRight size={14} />
                 </a>
               </Button>
             )}
             
             {project.links.live && (
-              <Button variant="outline" size="sm" className="rounded-full" asChild>
+              <Button variant="outline" size="sm" asChild>
                 <a 
                   href={project.links.live} 
                   target="_blank" 
@@ -103,13 +103,13 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                   className="flex items-center gap-2"
                 >
                   <ExternalLink size={14} />
-                  Demo
+                  Live
                 </a>
               </Button>
             )}
             
             {project.links.repo && (
-              <Button variant="ghost" size="sm" className="rounded-full" asChild>
+              <Button variant="ghost" size="sm" asChild>
                 <a 
                   href={project.links.repo} 
                   target="_blank" 
