@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { About } from '@/components/About';
 import { Hero } from '@/components/Hero';
+import { Projects } from '@/components/Projects';
 import { ProjectCard } from '@/components/ProjectCard';
 import { TechnicalSkills } from '@/components/TechnicalSkills';
 import { Button } from '@/components/ui/button';
@@ -51,6 +53,14 @@ const Index = () => {
       
       <section id="home" className="snap-start min-h-screen">
         <Hero />
+      </section>
+
+      <section id="about" className="snap-start min-h-screen">
+        <About />
+      </section>
+
+      <section id="projects" className="snap-start min-h-screen">
+        <Projects />
       </section>
 
       {/* Experience Section */}
