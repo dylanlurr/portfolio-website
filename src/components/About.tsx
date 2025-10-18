@@ -84,17 +84,12 @@ export const About = () => {
                 className={`${skill.color} aspect-square flex items-center justify-center p-4 ${skillDisplayConfig[index]} cursor-pointer relative`}
                 variants={{
                   hidden: { 
-                    opacity: 0, 
-                    scale: 0,
-                    y: 20
+                    opacity: 0
                   },
                   visible: { 
-                    opacity: 1, 
-                    scale: 1,
-                    y: 0,
+                    opacity: 1,
                     transition: {
-                      duration: 0.5,
-                      ease: [0.34, 1.56, 0.64, 1]
+                      duration: 0.5
                     }
                   }
                 }}

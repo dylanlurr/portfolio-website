@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   image: string;
+  textColor?: 'text-white' | 'text-black';
   tags: string[];
   metrics?: {
     label: string;
@@ -27,7 +28,8 @@ export const projects: Project[] = [
     id: 'medivio',
     title: 'MediVio',
     description: 'A comprehensive digital health platform developed by Team ReViLan that addresses fragmented healthcare services through AI camera diagnostics, online consultations, digital medical records, and vaccination management. Features hospital reservations and emergency services, creating a holistic health ecosystem with a SUS score of 78 (Good to Excellent) while supporting Indonesia\'s digital healthcare adoption and UN SDGs.',
-    image: '/project-images/medivio/med3.jpeg',
+    image: '/project-images/medivio/figma-product-mockup.jpeg',
+    textColor: 'text-black',
     tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Canva', 'Video Editing', 'Healthcare'],
     metrics: [
       { label: 'SUS Score', value: '78/100' },
@@ -48,7 +50,7 @@ export const projects: Project[] = [
     id: 'meth-math-solver',
     title: 'Meth',
     description: 'A machine learning project that assists students in solving handwritten mathematical problems through intelligent, step-by-step solutions. Combines computer vision and symbolic computation using CNN for symbol recognition, OCR for text conversion, and SymPy for computation. Addresses learning challenges in Indonesian mathematics education by providing interactive problem-solving support for arithmetic, algebra, and geometry.',
-    image: '/project-images/meth/meth1.jpeg',
+    image: '/project-images/meth/meth-product-mockup.jpeg',
     tags: ['Python', 'CNN', 'OCR', 'SymPy', 'Machine Learning', 'Computer Vision', 'Education'],
     metrics: [
       { label: 'Topics', value: 'Arithmetic, Algebra, Geometry' },
@@ -66,9 +68,9 @@ export const projects: Project[] = [
   },
   {
     id: 'iris-recognition-app',
-    title: 'IRIS (Innovative Recognition for Impaired Sights)',
+    title: 'IRIS',
     description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
-    image: '/project-images/iris/iris1.jpeg',
+    image: '/project-images/terra/terra-product-mockup.jpeg',
     tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
     metrics: [
       { label: 'Target Users', value: 'Elderly & Visually Impaired' },
@@ -89,12 +91,13 @@ export const projects: Project[] = [
     id: 'cura-web3-health',
     title: 'Cura',
     description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
-    image: '/project-images/cura/cura1.jpeg',
+    image: '/project-images/cura/cura-product-mockup.jpeg',
+    textColor: 'text-black',
     tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
     metrics: [
       { label: 'Architecture', value: 'Multi-Agent Web3' },
       { label: 'Focus', value: 'Healthcare Accessibility' },
-      { label: 'Year', value: '2024' }
+      { label: 'Year', value: '2025' }
     ],
     links: {
       repo: 'https://github.com/Jaliem/monkeysicp',
@@ -104,7 +107,7 @@ export const projects: Project[] = [
     },
     featured: true,
     category: 'fullstack',
-    date: '2024'
+    date: '2025'
   }
 ];
 
