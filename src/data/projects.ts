@@ -4,6 +4,8 @@ export interface Project {
   description: string;
   image: string;
   textColor?: 'text-white' | 'text-black';
+  titleColor?: 'text-white' | 'text-black';
+  dateColor?: 'text-white' | 'text-black';
   tags: string[];
   metrics?: {
     label: string;
@@ -29,7 +31,7 @@ export const projects: Project[] = [
     title: 'MediVio',
     description: 'A comprehensive digital health platform developed by Team ReViLan that addresses fragmented healthcare services through AI camera diagnostics, online consultations, digital medical records, and vaccination management. Features hospital reservations and emergency services, creating a holistic health ecosystem with a SUS score of 78 (Good to Excellent) while supporting Indonesia\'s digital healthcare adoption and UN SDGs.',
     image: '/project-images/medivio/figma-product-mockup.jpeg',
-    textColor: 'text-black',
+    textColor: 'text-white',
     tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Canva', 'Video Editing', 'Healthcare'],
     metrics: [
       { label: 'SUS Score', value: '78/100' },
@@ -70,7 +72,9 @@ export const projects: Project[] = [
     id: 'iris-recognition-app',
     title: 'IRIS',
     description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
-    image: '/project-images/terra/terra-product-mockup.jpeg',
+image: '/project-images/iris/iris-product-mockup.svg',
+    titleColor: 'text-white',
+    dateColor: 'text-black',
     tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
     metrics: [
       { label: 'Target Users', value: 'Elderly & Visually Impaired' },
@@ -92,7 +96,7 @@ export const projects: Project[] = [
     title: 'Cura',
     description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
     image: '/project-images/cura/cura-product-mockup.jpeg',
-    textColor: 'text-black',
+    textColor: 'text-white',
     tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
     metrics: [
       { label: 'Architecture', value: 'Multi-Agent Web3' },
@@ -104,6 +108,25 @@ export const projects: Project[] = [
       pitch_deck: 'https://www.canva.com/design/DAGw0ZQLx2M/AYmBFyvqojyDZB991JCx1Q/view?utm_content=DAGw0ZQLx2M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h882408de20',
       demo_video: 'https://youtu.be/vHCXjr8FobY',
       buidl: 'https://dorahacks.io/buidl/31744'
+    },
+    featured: true,
+    category: 'fullstack',
+    date: '2025'
+  },
+  {
+    id: 'terra-climate-ai',
+    title: 'Terra',
+    description: 'A platform for climate intelligence and urban planning.',
+    image: '/project-images/terra/terra-product-mockup.jpeg',
+    textColor: 'text-white',
+    tags: ['React', 'Node.js', 'AI', 'Climate Tech'],
+    metrics: [
+      { label: 'Focus', value: 'Climate Intelligence' },
+      { label: 'Year', value: '2025' }
+    ],
+    links: {
+      live: 'https://terra.vercel.app/',
+      repo: 'https://github.com/dylanlorrenzo/terra'
     },
     featured: true,
     category: 'fullstack',

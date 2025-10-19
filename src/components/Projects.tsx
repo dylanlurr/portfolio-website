@@ -2,6 +2,7 @@ import { ProjectCard } from './ProjectCard';
 import { projects } from '../data/projects';
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import { Footer } from './Footer';
 
 export const Projects = () => {
   const scrollRef = useRef(null);
@@ -77,6 +78,7 @@ export const Projects = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </section>
   );
 };
