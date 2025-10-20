@@ -24,7 +24,7 @@ export const About = () => {
       className="h-screen w-full relative bg-white flex items-center justify-center overflow-hidden snap-start pt-20"
     >
       <div className="container mx-auto px-6 py-8 h-full flex flex-col justify-center">
-        <div className="grid grid-cols-12 gap-4 items-start pt-20 -mb-8">
+        <div className="grid grid-cols-12 gap-4 items-start pt-20 -mb-12">
           <motion.div 
             className="col-span-12 lg:col-span-2 lg:pl-6"
             initial={{ opacity: 0, y: 20 }}

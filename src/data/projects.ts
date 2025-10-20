@@ -6,6 +6,8 @@ export interface Project {
   textColor?: 'text-white' | 'text-black';
   titleColor?: 'text-white' | 'text-black';
   dateColor?: 'text-white' | 'text-black';
+  role?: string;
+  industry?: string[];
   tags: string[];
   metrics?: {
     label: string;
@@ -32,6 +34,8 @@ export const projects: Project[] = [
     description: 'A comprehensive digital health platform developed by Team ReViLan that addresses fragmented healthcare services through AI camera diagnostics, online consultations, digital medical records, and vaccination management. Features hospital reservations and emergency services, creating a holistic health ecosystem with a SUS score of 78 (Good to Excellent) while supporting Indonesia\'s digital healthcare adoption and UN SDGs.',
     image: '/project-images/medivio/figma-product-mockup.jpeg',
     textColor: 'text-white',
+    role: 'UI/UX Designer',
+    industry: ['Healthcare'],
     tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Canva', 'Video Editing', 'Healthcare'],
     metrics: [
       { label: 'SUS Score', value: '78/100' },
@@ -53,6 +57,8 @@ export const projects: Project[] = [
     title: 'Meth',
     description: 'A machine learning project that assists students in solving handwritten mathematical problems through intelligent, step-by-step solutions. Combines computer vision and symbolic computation using CNN for symbol recognition, OCR for text conversion, and SymPy for computation. Addresses learning challenges in Indonesian mathematics education by providing interactive problem-solving support for arithmetic, algebra, and geometry.',
     image: '/project-images/meth/meth-product-mockup.jpeg',
+    role: 'Machine Learning Engineer',
+    industry: ['Education'],
     tags: ['Python', 'CNN', 'OCR', 'SymPy', 'Machine Learning', 'Computer Vision', 'Education'],
     metrics: [
       { label: 'Topics', value: 'Arithmetic, Algebra, Geometry' },
@@ -75,6 +81,8 @@ export const projects: Project[] = [
 image: '/project-images/iris/iris-product-mockup.svg',
     titleColor: 'text-white',
     dateColor: 'text-black',
+    role: 'Computer Vision Developer',
+    industry: ['Accessibility'],
     tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
     metrics: [
       { label: 'Target Users', value: 'Elderly & Visually Impaired' },
@@ -97,6 +105,8 @@ image: '/project-images/iris/iris-product-mockup.svg',
     description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
     image: '/project-images/cura/cura-product-mockup.jpeg',
     textColor: 'text-white',
+    role: 'Full Stack Developer',
+    industry: ['Web3', 'Healthcare'],
     tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
     metrics: [
       { label: 'Architecture', value: 'Multi-Agent Web3' },
@@ -119,6 +129,8 @@ image: '/project-images/iris/iris-product-mockup.svg',
     description: 'A platform for climate intelligence and urban planning.',
     image: '/project-images/terra/terra-product-mockup.jpeg',
     textColor: 'text-white',
+    role: 'Frontend Developer',
+    industry: ['Urban Planning', 'Climate Tech'],
     tags: ['React', 'Node.js', 'AI', 'Climate Tech'],
     metrics: [
       { label: 'Focus', value: 'Climate Intelligence' },

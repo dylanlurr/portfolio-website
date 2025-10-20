@@ -1,42 +1,8 @@
 import { ProjectCard } from './ProjectCard';
 import { projects } from '../data/projects';
-import { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
 import { Footer } from './Footer';
 
 export const Projects = () => {
-  const scrollRef = useRef(null);
-
-  useEffect(() => {
-    if (!scrollRef.current) return;
-
-    const scrollElement = scrollRef.current as HTMLElement;
-
-    const onWheel = (e: WheelEvent) => {
-      e.stopImmediatePropagation();
-    };
-
-    scrollElement.addEventListener('wheel', onWheel);
-
-    const lenis = new Lenis({
-      wrapper: scrollElement,
-      smoothTouch: true,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const rafId = requestAnimationFrame(raf);
-
-    return () => {
-      scrollElement.removeEventListener('wheel', onWheel);
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
-
   return (
     <section
       id="projects"
@@ -68,12 +34,11 @@ export const Projects = () => {
         </div>
 
         <div
-          ref={scrollRef}
           className="flex-1 overflow-y-auto"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 w-full lg:pl-6 pt-20 pb-20">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={project.id} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 w-full lg:pl-6 pt-20 pb-20">
+            {projects.map((project, index) => (
+              <ProjectCard project={project} key={project.id} index={index} />
             ))}
           </div>
         </div>
