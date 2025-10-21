@@ -97,8 +97,8 @@ export const TopNavigation = () => {
       }
     };
 
-    // Find the scroll container (the div with overflow-y-auto)
-    const scrollContainer = document.querySelector('.overflow-y-auto');
+    // Find the scroll container (the div with overflow-y-scroll)
+    const scrollContainer = document.querySelector('.overflow-y-scroll');
     
     if (scrollContainer) {
       scrollContainer.addEventListener('scroll', handleScroll, { passive: true });
@@ -109,7 +109,7 @@ export const TopNavigation = () => {
         }
       };
     }
-  }, [controls, scrollTimeout]);
+  }, [controls, scrollTimeout, navItems]);
 
   return (
     <motion.div 

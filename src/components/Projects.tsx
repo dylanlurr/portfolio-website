@@ -6,9 +6,9 @@ export const Projects = () => {
   return (
     <section
       id="projects"
-      className="min-h-screen w-full relative bg-white flex flex-col snap-start pt-20"
+      className="min-h-screen w-full relative bg-white flex flex-col pt-20"
     >
-      <div className="container mx-auto px-6 py-8 h-full flex flex-col justify-center">
+      <div className="container mx-auto px-6 py-8 flex flex-col">
         <div className="grid grid-cols-12 gap-4 items-start pt-20">
           <div
             className="col-span-12 lg:col-span-2 lg:pl-6"
@@ -33,9 +33,7 @@ export const Projects = () => {
           </div>
         </div>
 
-        <div
-          className="flex-1 overflow-y-auto"
-        >
+        <div className="flex-1">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 w-full lg:pl-6 pt-20 pb-20">
             {projects.map((project, index) => (
               <ProjectCard project={project} key={project.id} index={index} />

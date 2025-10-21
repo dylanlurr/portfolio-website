@@ -5,20 +5,20 @@ import { TopNavigation } from '@/components/TopNavigation';
 
 const Index = () => {
   return (
-    <div className="bg-background scroll-smooth snap-y snap-proximity overflow-y-auto h-screen scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
+    <div className="bg-background snap-y snap-mandatory overflow-y-scroll h-screen scrollbar-hide" style={{ WebkitOverflowScrolling: 'touch' }}>
       <TopNavigation />
-      <section id="home" className="snap-start min-h-screen">
+      
+      <section id="home" className="snap-start snap-always min-h-screen">
         <Hero />
       </section>
 
-      <section id="about" className="snap-start min-h-screen">
+      <section id="about" className="snap-start snap-always min-h-screen">
         <About />
       </section>
 
-      <section id="projects" className="snap-start min-h-screen">
+      <section id="projects" className="snap-start snap-always min-h-screen">
         <Projects />
       </section>
-
     </div>
   );
 };
