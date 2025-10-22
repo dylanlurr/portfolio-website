@@ -7,6 +7,7 @@ export const TopNavigation = () => {
   const [lastY, setLastY] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [scrollTimeout, setScrollTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [userInteracted, setUserInteracted] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'Home' },
@@ -16,10 +17,20 @@ export const TopNavigation = () => {
   ];
 
   const scrollToSection = (sectionId: string) => {
+    // Set user interacted flag to keep navbar visible
+    setUserInteracted(true);
+    setIsVisible(true);
+    controls.start('visible');
+    
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Clear the flag after navigation completes (after smooth scroll finishes)
+    setTimeout(() => {
+      setUserInteracted(false);
+    }, 1000);
   };
 
   useEffect(() => {
@@ -39,6 +50,13 @@ export const TopNavigation = () => {
         window.requestAnimationFrame(() => {
           const scrollY = target.scrollTop;
           const isScrollingDown = scrollY > lastScrollY;
+
+          // Don't hide navbar if user just clicked a navigation item
+          if (userInteracted) {
+            lastScrollY = scrollY;
+            ticking = false;
+            return;
+          }
 
           // Show navbar at the top, hide when scrolling down, show when scrolling up
           if (scrollY < 100) {
@@ -86,7 +104,7 @@ export const TopNavigation = () => {
           const timeout = setTimeout(() => {
             setIsVisible(true);
             controls.start('visible');
-          }, 1500); // 1.5 seconds
+          }, 700); // 1.5 seconds
           
           setScrollTimeout(timeout);
 
@@ -109,7 +127,7 @@ export const TopNavigation = () => {
         }
       };
     }
-  }, [controls, scrollTimeout, navItems]);
+  }, [controls, scrollTimeout, navItems, userInteracted]);
 
   return (
     <motion.div 

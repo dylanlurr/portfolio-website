@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 
 const skills = [
-  { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', color: 'bg-yellow-500' },
-  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', color: 'bg-teal-500' },
-  { name: 'TypeScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', color: 'bg-blue-600' },
-  { name: 'JavaScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', color: 'bg-yellow-400' },
-  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', color: 'bg-black' },
+  { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', color: 'bg-[#306998]', textColor: 'text-white' },
+  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', color: 'bg-[#20232A]', textColor: 'text-white' },
+  { name: 'TypeScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', color: 'bg-[#007ACC]', textColor: 'text-white' },
+  { name: 'JavaScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', color: 'bg-[#f0db4f]', textColor: 'text-[#323330]' },
+  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', color: 'bg-[#0A0A0A]', textColor: 'text-white' },
 ];
 
 // Compact Plasma-style grid layout that fits in one viewport
@@ -24,7 +24,7 @@ export const About = () => {
       className="h-screen w-full relative bg-white flex items-center justify-center overflow-hidden snap-start pt-20"
     >
       <div className="container mx-auto px-6 py-8 h-full flex flex-col justify-center">
-        <div className="grid grid-cols-12 gap-4 items-start pt-20 -mb-12">
+        <div className="grid grid-cols-12 gap-4 items-start pt-20 -mb-14">
           <motion.div 
             className="col-span-12 lg:col-span-2 lg:pl-6"
             initial={{ opacity: 0, y: 20 }}
@@ -57,7 +57,7 @@ export const About = () => {
               className="text-xs md:text-sm font-normal text-black/70 mt-4 max-w-3xl"
               style={{ fontFamily: "'Raleway', sans-serif" }}
             >
-              I'm a Computer Science student with a strong focus on full-stack development, artificial intelligence, and Web3 technologies. I thrive on solving complex problems and creating beautiful, intuitive, and high-performance digital experiences.
+              I’m a developer who loves exploring how the web and AI can work together to create better experiences. I focus on full-stack development and artificial intelligence, and I enjoy turning complex ideas into simple, thoughtful products.
             </p>
           </motion.div>
         </div>
@@ -106,8 +106,8 @@ export const About = () => {
                 }}
               >
                 <div className="text-center">
-                  <img src={skill.logo} alt={skill.name} className="w-8 h-8 mx-auto mb-1 brightness-0 invert" />
-                  <p className="text-white text-[9px] md:text-[10px] font-medium" style={{ fontFamily: "'Raleway', sans-serif" }}>
+                  <img src={skill.logo} alt={skill.name} className="w-8 h-8 mx-auto mb-1" />
+                  <p className={`${skill.textColor} text-[9px] md:text-[10px] font-medium`} style={{ fontFamily: "'Raleway', sans-serif" }}>
                     {skill.name}
                   </p>
                 </div>

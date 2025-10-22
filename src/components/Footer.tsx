@@ -6,7 +6,7 @@ export const Footer = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <footer className="bg-white text-black py-20" id="contact">
+    <footer className="bg-white text-black min-h-[25vh] flex flex-col justify-center py-8" id="contact">
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row justify-between items-start gap-12">
           {/* Left Side - Title and Action Button */}
@@ -60,11 +60,11 @@ export const Footer = () => {
                       whileHover={{ x: 4 }}
                     >
                       <motion.div 
-                        className="h-10 w-10 rounded-full bg-lime-300 flex items-center justify-center mr-4 flex-shrink-0"
+                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#5AC8FA] to-[#007AFF] flex items-center justify-center mr-4 flex-shrink-0"
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       >
-                        <Mail className="w-5 h-5 text-black" />
+                        <Mail className="w-5 h-5 text-white" />
                       </motion.div>
                       <div className="flex-1">
                         <h3 
@@ -93,11 +93,11 @@ export const Footer = () => {
                       whileHover={{ x: 4 }}
                     >
                       <motion.div 
-                        className="h-10 w-10 rounded-full bg-yellow-300 flex items-center justify-center mr-4 flex-shrink-0"
+                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#374151] to-[#1F2937] flex items-center justify-center mr-4 flex-shrink-0"
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       >
-                        <FileText className="w-5 h-5 text-black" />
+                        <FileText className="w-5 h-5 text-white" />
                       </motion.div>
                       <div className="flex-1">
                         <h3 
@@ -123,7 +123,7 @@ export const Footer = () => {
           {/* Right Side - Social Media Links (Vertical) */}
           <div className="flex flex-col space-y-6 lg:pt-16 lg:pr-12 h-[240px]">
             <a 
-              href="https://instagram.com/yourusername" 
+              href="https://www.instagram.com/dylanlorrenzoo/?utm_source=ig_web_button_share_sheet" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group text-gray-600 hover:text-black transition-all duration-200 flex items-center justify-end"
@@ -133,13 +133,13 @@ export const Footer = () => {
                 className="mr-3 text-sm font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
-                Instagram
+                dylanlorrrenzoo
               </span>
               <Instagram className="w-6 h-6 transition-colors duration-200 ease-out text-gray-600 group-hover:text-[#FF0080]" />
             </a>
             
             <a 
-              href="https://line.me/ti/p/~yourlineid" 
+              href="https://line.me/ti/p/~milkitachickennugget" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group text-gray-600 hover:text-black transition-all duration-200 flex items-center justify-end"
@@ -149,13 +149,13 @@ export const Footer = () => {
                 className="mr-3 text-sm font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
-                Line
+                milkitachickennugget
               </span>
               <MessageCircle className="w-6 h-6 transition-colors duration-200 ease-out text-gray-600 group-hover:text-[#06C755]" />
             </a>
             
             <a 
-              href="https://wa.me/1234567890" 
+              href="https://wa.me/6281292892727" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group text-gray-600 hover:text-black transition-all duration-200 flex items-center justify-end"
@@ -165,13 +165,13 @@ export const Footer = () => {
                 className="mr-3 text-sm font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
-                WhatsApp
+                +62 812-9289-2727
               </span>
               <Phone className="w-6 h-6 transition-colors duration-200 ease-out text-gray-600 group-hover:text-[#25D366]" />
             </a>
             
             <a 
-              href="https://github.com/yourusername" 
+              href="https://github.com/dylanlurr" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group text-gray-600 hover:text-black transition-all duration-200 flex items-center justify-end"
@@ -181,13 +181,13 @@ export const Footer = () => {
                 className="mr-3 text-sm font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
-                GitHub
+                dylanlurr
               </span>
               <Github className="w-6 h-6 transition-colors duration-200 ease-out text-gray-600 group-hover:text-[#6E5494]" />
             </a>
             
             <a 
-              href="https://linkedin.com/in/yourusername" 
+              href="https://www.linkedin.com/in/dylan-lorrenzo88" 
               target="_blank" 
               rel="noopener noreferrer"
               className="group text-gray-600 hover:text-black transition-all duration-200 flex items-center justify-end"
@@ -197,14 +197,14 @@ export const Footer = () => {
                 className="mr-3 text-sm font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-out"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
-                LinkedIn
+                dylan-lorrenzo88
               </span>
               <Linkedin className="w-6 h-6 transition-colors duration-200 ease-out text-gray-600 group-hover:text-[#0077B5]" />
             </a>
           </div>
         </div>
 
-        <div className="mt-24 pt-8">
+        <div className="mt-32 text-center lg:text-left">
           <p className="text-lg text-gray-400">&copy; 2025 portfolio by Dylan Lorrenzo</p>
         </div>
       </div>
