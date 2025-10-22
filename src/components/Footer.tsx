@@ -49,23 +49,18 @@ export const Footer = () => {
                       ease: [0.4, 0, 0.2, 1]
                     }}
                     className="absolute top-full mt-2 w-full min-w-[280px] bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-10"
+                    style={{ willChange: 'opacity, transform' }}
                   >
-                    <motion.a
+                    <a
                       href="mailto:darryl.christopher.e@gmail.com"
-                      className="flex items-center px-6 py-4 hover:bg-gray-50 transition-colors duration-200 border-b border-gray-100"
+                      className="flex items-center px-6 py-4 hover:bg-gray-50 transition-colors duration-200 border-b border-gray-100 group/email"
                       onClick={() => setIsOpen(false)}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1, duration: 0.2 }}
-                      whileHover={{ x: 4 }}
                     >
-                      <motion.div 
-                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#5AC8FA] to-[#007AFF] flex items-center justify-center mr-4 flex-shrink-0"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      <div 
+                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#5AC8FA] to-[#007AFF] flex items-center justify-center mr-4 flex-shrink-0 transition-transform duration-200 group-hover/email:scale-110 group-hover/email:rotate-6"
                       >
                         <Mail className="w-5 h-5 text-white" />
-                      </motion.div>
+                      </div>
                       <div className="flex-1">
                         <h3 
                           className="text-base font-medium text-black"
@@ -80,25 +75,19 @@ export const Footer = () => {
                           Get in touch via email
                         </p>
                       </div>
-                    </motion.a>
+                    </a>
 
-                    <motion.a
+                    <a
                       href="/newResume.pdf"
                       download
-                      className="flex items-center px-6 py-4 hover:bg-gray-50 transition-colors duration-200"
+                      className="flex items-center px-6 py-4 hover:bg-gray-50 transition-colors duration-200 group/cv"
                       onClick={() => setIsOpen(false)}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.15, duration: 0.2 }}
-                      whileHover={{ x: 4 }}
                     >
-                      <motion.div 
-                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#374151] to-[#1F2937] flex items-center justify-center mr-4 flex-shrink-0"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      <div 
+                        className="h-10 w-10 rounded-full bg-gradient-to-b from-[#374151] to-[#1F2937] flex items-center justify-center mr-4 flex-shrink-0 transition-transform duration-200 group-hover/cv:scale-110 group-hover/cv:rotate-6"
                       >
                         <FileText className="w-5 h-5 text-white" />
-                      </motion.div>
+                      </div>
                       <div className="flex-1">
                         <h3 
                           className="text-base font-medium text-black"
@@ -113,7 +102,7 @@ export const Footer = () => {
                           View my resume
                         </p>
                       </div>
-                    </motion.a>
+                    </a>
                   </motion.div>
                 )}
               </AnimatePresence>

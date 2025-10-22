@@ -145,8 +145,3 @@ image: '/project-images/iris/iris-product-mockup.svg',
     date: '2025'
   }
 ];
-
-export const getFeaturedProjects = () => projects.filter(p => p.featured);
-export const getProjectsByCategory = (category: Project['category']) => 
-  projects.filter(p => p.category === category);
-export const getProjectById = (id: string) => projects.find(p => p.id === id);
