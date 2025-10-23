@@ -52,7 +52,7 @@ export const Footer = () => {
                     style={{ willChange: 'opacity, transform' }}
                   >
                     <a
-                      href="mailto:darryl.christopher.e@gmail.com"
+                      href="mailto:wangdylanlorrenzo88@gmail.com"
                       className="flex items-center px-6 py-4 hover:bg-gray-50 transition-colors duration-200 border-b border-gray-100 group/email"
                       onClick={() => setIsOpen(false)}
                     >
