@@ -5,6 +5,7 @@ import sharp from "sharp";
 const projectImagesDir = path.resolve("public/project-images");
 const TARGET_WIDTH = 1600;
 const QUALITY = 80;
+const SKIP_FILES = new Set(["iris/iris-product-mockup.jpeg"]);
 
 async function isDirectory(p) {
   try {
@@ -15,7 +16,7 @@ async function isDirectory(p) {
   }
 }
 
-const SUPPORTED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".svg"]);
+const SUPPORTED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
 
 async function collectImageFiles(rootDir) {
   const entries = await fs.readdir(rootDir, { withFileTypes: true });
@@ -23,6 +24,10 @@ async function collectImageFiles(rootDir) {
 
   for (const entry of entries) {
     const entryPath = path.join(rootDir, entry.name);
+    const relativePath = path.relative(projectImagesDir, entryPath);
+    if (SKIP_FILES.has(relativePath)) {
+      continue;
+    }
     if (entry.isDirectory()) {
       files.push(...(await collectImageFiles(entryPath)));
       continue;
@@ -38,12 +43,9 @@ async function collectImageFiles(rootDir) {
 }
 
 async function compressImage(filePath) {
-  const ext = path.extname(filePath).toLowerCase();
-  const isSvg = ext === ".svg";
-  const targetPath = isSvg ? filePath.replace(/\.svg$/i, ".jpeg") : filePath;
-  const tempPath = `${targetPath}.tmp`;
+  const tempPath = `${filePath}.tmp`;
   const originalStats = await fs.stat(filePath);
-  const relativePath = path.relative(projectImagesDir, targetPath);
+  const relativePath = path.relative(projectImagesDir, filePath);
 
   const image = sharp(filePath);
   const metadata = await image.metadata();
@@ -59,18 +61,14 @@ async function compressImage(filePath) {
   });
 
   await pipeline.toFile(tempPath);
-  await fs.rename(tempPath, targetPath);
-
-  if (isSvg) {
-    await fs.unlink(filePath);
-  }
+  await fs.rename(tempPath, filePath);
 
   return {
     path: relativePath,
     width: metadata.width ?? null,
     height: metadata.height ?? null,
     sizeBefore: originalStats.size,
-    sizeAfter: (await fs.stat(targetPath)).size,
+    sizeAfter: (await fs.stat(filePath)).size,
   };
 }
 
