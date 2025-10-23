@@ -15,6 +15,8 @@ async function isDirectory(p) {
   }
 }
 
+const SUPPORTED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".svg"]);
+
 async function collectImageFiles(rootDir) {
   const entries = await fs.readdir(rootDir, { withFileTypes: true });
   const files = [];
@@ -27,7 +29,7 @@ async function collectImageFiles(rootDir) {
     }
 
     const ext = path.extname(entry.name).toLowerCase();
-    if (ext === ".jpg" || ext === ".jpeg" || ext === ".png") {
+    if (SUPPORTED_EXTENSIONS.has(ext)) {
       files.push(entryPath);
     }
   }
@@ -36,8 +38,12 @@ async function collectImageFiles(rootDir) {
 }
 
 async function compressImage(filePath) {
-  const relativePath = path.relative(projectImagesDir, filePath);
-  const tempPath = `${filePath}.tmp`;
+  const ext = path.extname(filePath).toLowerCase();
+  const isSvg = ext === ".svg";
+  const targetPath = isSvg ? filePath.replace(/\.svg$/i, ".jpeg") : filePath;
+  const tempPath = `${targetPath}.tmp`;
+  const originalStats = await fs.stat(filePath);
+  const relativePath = path.relative(projectImagesDir, targetPath);
 
   const image = sharp(filePath);
   const metadata = await image.metadata();
@@ -50,17 +56,21 @@ async function compressImage(filePath) {
     .jpeg({
       quality: QUALITY,
       mozjpeg: true,
-    });
+  });
 
   await pipeline.toFile(tempPath);
-  await fs.rename(tempPath, filePath);
+  await fs.rename(tempPath, targetPath);
+
+  if (isSvg) {
+    await fs.unlink(filePath);
+  }
 
   return {
     path: relativePath,
     width: metadata.width ?? null,
     height: metadata.height ?? null,
-    sizeBefore: metadata.size ?? 0,
-    sizeAfter: (await fs.stat(filePath)).size,
+    sizeBefore: originalStats.size,
+    sizeAfter: (await fs.stat(targetPath)).size,
   };
 }
 
@@ -73,7 +83,7 @@ async function main() {
   const files = await collectImageFiles(projectImagesDir);
 
   if (files.length === 0) {
-    console.log("No JPEG or PNG files found to compress.");
+    console.log("No images found to compress.");
     return;
   }
 

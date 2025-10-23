@@ -78,7 +78,7 @@ export const projects: Project[] = [
     id: 'iris-recognition-app',
     title: 'IRIS',
     description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
-image: '/project-images/iris/iris-product-mockup.svg',
+    image: '/project-images/iris/iris-product-mockup.jpeg',
     titleColor: 'text-white',
     dateColor: 'text-black',
     role: 'Computer Vision Developer',
