@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { Project } from '../data/projects';
 
 interface ProjectCardProps {
@@ -17,6 +18,7 @@ export const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,10 +41,14 @@ export const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
     return () => observer.disconnect();
   }, []);
 
+  const handleClick = () => {
+    navigate(`/project/${project.id}`);
+  };
+
   return (
     <div 
       ref={cardRef}
-      className="overflow-hidden h-full flex flex-col transition-all duration-600 ease-out"
+      className="overflow-hidden h-full flex flex-col transition-all duration-600 ease-out cursor-pointer"
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(50px)',
@@ -51,6 +57,7 @@ export const ProjectCard = ({ project, index = 0 }: ProjectCardProps) => {
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={handleClick}
     >
       {/* Project Image */}
       <div 
