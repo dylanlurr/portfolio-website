@@ -1,34 +1,160 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState, useRef, ElementType } from 'react';
 import { projects } from '../data/projects';
-import { ArrowLeft, ExternalLink, Github, Youtube, FileText, Presentation } from 'lucide-react';
+import { ArrowLeft, User, Target, Lightbulb, LayoutGrid, GitBranch } from 'lucide-react';
 import { Footer } from '../components/Footer';
+import { ProjectDetailNavigation } from '../components/ProjectDetailNavigation';
 import Lenis from 'lenis';
+
+const animationStyles = {
+  fadeInUp: 'opacity-0 translate-y-12',
+  fadeInUpActive: 'opacity-100 translate-y-0',
+};
+
+// Helper component for rendering case study sections
+const CaseStudySection = ({ index, title, content, Icon }: { index: number; title: string; content?: string; Icon: ElementType }) => {
+  if (!content) return null;
+
+  // Simple parser to turn sentences into a list
+  const points = content.split('. ').filter(p => p.length > 0);
+
+  return (
+    <div className="mb-16">
+      <div className="flex items-start gap-4 mb-6">
+        <span 
+          className="text-sm text-gray-400 font-normal pt-1"
+          style={{ fontFamily: "'Raleway', sans-serif" }}
+        >
+          [{index}]
+        </span>
+        <h2 
+          className="text-lg font-medium text-black uppercase tracking-wider"
+          style={{ fontFamily: "'Raleway', sans-serif" }}
+        >
+          {title}
+        </h2>
+      </div>
+      <div className="border-t border-gray-200 pt-8 pl-8">
+        {points.length > 1 ? (
+          <ul className="space-y-4">
+            {points.map((point, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <Icon className="w-4 h-4 text-indigo-500 mt-1 flex-shrink-0" />
+                <p 
+                  className="text-base text-gray-700 leading-relaxed"
+                  style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
+                >
+                  {point.endsWith('.') ? point : `${point}.`}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p 
+            className="text-base text-gray-700 leading-relaxed"
+            style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
+          >
+            {content}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export const ProjectDetail = () => {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const lastScrollY = useRef(0);
+  const userInteracted = useRef(false);
+  const ticking = useRef(false);
   
   const project = projects.find(p => p.id === projectId);
 
+  const handleNavClick = (sectionId: string) => {
+    userInteracted.current = true;
+    setIsNavVisible(true);
+
+    if (sectionId === 'home') {
+      navigate('/');
+    } else if (sectionId === 'contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    setTimeout(() => {
+      userInteracted.current = false;
+    }, 1000);
+  };
+
+  const handleProjectNavigation = (targetProjectId: string) => {
+    setIsAnimating(true);
+    setShowBubble(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      navigate(`/project/${targetProjectId}`);
+      setIsAnimating(false);
+      setTimeout(() => setShowBubble(false), 100);
+    }, 900);
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    
-    // Initialize Lenis
+    setIsLoaded(false);
+    const timer = setTimeout(() => setIsLoaded(true), 100);
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
 
+    const handleScroll = (e: { scroll: number }) => {
+      if (!ticking.current) {
+        window.requestAnimationFrame(() => {
+          const scrollY = e.scroll;
+          const isScrollingDown = scrollY > lastScrollY.current;
+
+          if (userInteracted.current) {
+            lastScrollY.current = scrollY;
+            ticking.current = false;
+            return;
+          }
+
+          if (scrollY < 100) {
+            setIsNavVisible(true);
+          } else if (isScrollingDown && scrollY > lastScrollY.current + 10) {
+            setIsNavVisible(false);
+          } else if (!isScrollingDown && lastScrollY.current > scrollY + 10) {
+            setIsNavVisible(true);
+          }
+
+          lastScrollY.current = scrollY;
+          ticking.current = false;
+        });
+        ticking.current = true;
+      }
+    };
+
+    lenis.on('scroll', handleScroll);
+
     function raf(time: number) {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
-
     requestAnimationFrame(raf);
 
     return () => {
+      clearTimeout(timer);
+      lenis.off('scroll', handleScroll);
       lenis.destroy();
     };
   }, [projectId]);
@@ -52,28 +178,27 @@ export const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 border-b border-gray-200">
-        <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <button
-            onClick={() => navigate('/')}
-            className="flex items-center gap-2 text-black hover:text-gray-600 transition-colors"
-            style={{ fontFamily: "'Raleway', sans-serif" }}
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="font-medium">Back</span>
-          </button>
-          
-          <img src="/dl-logo-navbar.svg" alt="logo" className="h-12 w-20" />
-        </nav>
-      </header>
+      <div 
+        className={`fixed inset-0 z-[100] pointer-events-none transition-all duration-900 ease-in-out ${
+          showBubble ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div 
+          className={`absolute bottom-0 left-1/2 -translate-x-1/2 bg-white rounded-full transition-all duration-900 ease-in-out ${
+            showBubble ? 'w-[300vw] h-[300vh] -translate-y-1/2' : 'w-0 h-0 translate-y-full'
+          }`}
+          style={{ transformOrigin: 'center bottom' }}
+        />
+      </div>
 
-      {/* Hero Section */}
-      <section className="pt-24 pb-12 px-6 lg:px-12 min-h-screen flex items-center bg-gray-50">
+      <ProjectDetailNavigation isVisible={isNavVisible} handleNavigation={handleNavClick} />
+
+      <section className="pt-24 pb-12 px-6 lg:px-12 min-h-screen flex items-center bg-white">
         <div className="w-full max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-40 items-end">
-            {/* Left Side - Title and Description */}
-            <div className="lg:col-span-7 lg:pl-6">
+            <div className={`lg:col-span-7 lg:pl-6 transition-all duration-1000 ease-out ${
+              isLoaded ? animationStyles.fadeInUpActive : animationStyles.fadeInUp
+            }`}>
               <h1 
                 className="text-5xl md:text-6xl lg:text-7xl font-normal text-black mb-12 uppercase tracking-tight leading-none"
                 style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
@@ -88,7 +213,6 @@ export const ProjectDetail = () => {
                 {project.description}
               </p>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap gap-4 mt-16">
                 {project.links.demo_video && (
                   <a
@@ -152,8 +276,9 @@ export const ProjectDetail = () => {
               </div>
             </div>
 
-            {/* Right Side - Project Info */}
-            <div className="lg:col-span-5 space-y-12">
+            <div className={`lg:col-span-5 space-y-12 transition-all duration-1000 ease-out delay-150 ${
+              isLoaded ? animationStyles.fadeInUpActive : animationStyles.fadeInUp
+            }`}>
               <div>
                 <h3 
                   className="text-xs font-normal text-black/50 mb-2 uppercase tracking-widest"
@@ -224,129 +349,65 @@ export const ProjectDetail = () => {
         </div>
       </section>
 
-      {/* Separator Line */}
-      <div className="bg-gray-50 px-6 lg:px-12 -mt-16 pb-4">
+      <div className="bg-white px-6 lg:px-12 -mt-16 pb-4">
         <div className="w-full max-w-[1600px] mx-auto border-b border-gray-200"></div>
       </div>
 
-      {/* Case Study Content */}
-      <section className="py-20 px-6 lg:px-12 bg-gray-50">
+      <section className="py-20 px-6 lg:px-12 bg-white">
         <div className="w-full max-w-[1600px] mx-auto">
-          <div className="lg:ml-auto lg:max-w-3xl lg:mr-12">
-            {/* Case Study Introduction */}
-            <div className="mb-16">
-            <p 
-              className="text-lg text-gray-700 leading-relaxed font-semibold"
-              style={{ fontFamily: "'Raleway', sans-serif" }}
-            >
-              Case study for {project.title}, a textile business, transitioned from manual to automated 
-              inventory and order management with our application. This shift streamlined operations 
-              and allowed the business to focus more on growth.
-            </p>
-          </div>
+          <div className={`lg:ml-auto lg:max-w-3xl lg:mr-12 transition-all duration-1000 ease-out delay-300 ${
+            isLoaded ? animationStyles.fadeInUpActive : animationStyles.fadeInUp
+          }`}>
+            
+            <CaseStudySection 
+              index={0} 
+              title="Persona & Journey" 
+              content={project.caseStudy?.persona} 
+              Icon={User}
+            />
 
-          {/* Problem Definition Section */}
-          <div className="mb-16">
-            <div className="flex items-start gap-4 mb-6">
-              <span 
-                className="text-sm text-gray-400 font-normal"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                [1]
-              </span>
-              <h2 
-                className="text-sm font-normal text-black uppercase tracking-wider"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                Problem Definition
-              </h2>
-            </div>
-            <div className="border-t border-gray-200 pt-6">
-              <p 
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
-              >
-                Juragan Tekstil's inventory and order management system relied heavily on manual, paper-based 
-                processes. This outdated method was not only time-consuming and prone to errors, but it also 
-                led to frequent miscommunication, stock discrepancies, and delays in order fulfillment. These 
-                inefficiencies resulted in customer dissatisfaction due to limited product visibility and a 
-                lack of real-time updates on order status.
-              </p>
-            </div>
-          </div>
+            <CaseStudySection 
+              index={project.caseStudy?.persona ? 1 : 0} 
+              title="Problem Definition" 
+              content={project.caseStudy?.problemDefinition || `${project.title}'s system faced challenges with manual processes, leading to inefficiencies and customer dissatisfaction.`} 
+              Icon={Target}
+            />
 
-          {/* Solutions Section */}
-          <div className="mb-16">
-            <div className="flex items-start gap-4 mb-6">
-              <span 
-                className="text-sm text-gray-400 font-normal"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                [2]
-              </span>
-              <h2 
-                className="text-sm font-normal text-black uppercase tracking-wider"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                Solutions
-              </h2>
-            </div>
-            <div className="border-t border-gray-200 pt-6">
-              <p 
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
-              >
-                Developed a comprehensive e-commerce app that digitizes and automates Juragan Tekstil's 
-                inventory and order management system. The app allows staff to efficiently input customer 
-                orders, automatically updating product stock levels in real time. Customers can now access 
-                detailed product information, track their orders, and receive timely updates, significantly 
-                enhancing operational efficiency and improving customer satisfaction.
-              </p>
-            </div>
-          </div>
+            <CaseStudySection 
+              index={project.caseStudy?.persona ? 2 : 1} 
+              title="Solutions" 
+              content={project.caseStudy?.solutions || `Developed a comprehensive solution that addresses the key challenges through innovative technology and user-centric design.`} 
+              Icon={Lightbulb}
+            />
 
-          {/* Features & Scope Section */}
-          <div className="mb-16">
-            <div className="flex items-start gap-4 mb-6">
-              <span 
-                className="text-sm text-gray-400 font-normal"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                [3]
-              </span>
-              <h2 
-                className="text-sm font-normal text-black uppercase tracking-wider"
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
-                Features & Scope
-              </h2>
-            </div>
-            <div className="border-t border-gray-200 pt-6">
-              <p 
-                className="text-base text-gray-600 leading-relaxed"
-                style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400 }}
-              >
-                The {project.title} e-commerce app is a comprehensive platform designed to enhance the 
-                customer and admin experiences. For customers, the app features a Landing Page, a Products 
-                Page with detailed categories, and Product Details pages. Users can add items to their cart, 
-                proceed through a seamless checkout process, and track their order status in real time via 
-                the Order Tracking feature.
-              </p>
-            </div>
-          </div>
+            <CaseStudySection 
+              index={project.caseStudy?.persona ? 3 : 2} 
+              title="Features & Scope" 
+              content={project.caseStudy?.featuresScope || `${project.title} is a comprehensive platform with features designed to deliver exceptional user experience and functionality.`} 
+              Icon={LayoutGrid}
+            />
+
+            <CaseStudySection 
+              index={project.caseStudy?.persona ? 4 : 3} 
+              title="Development Process" 
+              content={project.caseStudy?.developmentProcess} 
+              Icon={GitBranch}
+            />
+
           </div>
         </div>
         
-        {/* Navigation to other projects - Full Width */}
         <div className="mt-20 pt-12 pb-20 w-full max-w-[1600px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <button
               onClick={() => {
                 const currentIndex = projects.findIndex(p => p.id === projectId);
                 const prevIndex = currentIndex > 0 ? currentIndex - 1 : projects.length - 1;
-                navigate(`/project/${projects[prevIndex].id}`);
+                const prevProjectId = projects[prevIndex].id;
+                handleProjectNavigation(prevProjectId);
               }}
               className="text-black hover:text-gray-600 transition-colors group flex items-start gap-2"
+              disabled={isAnimating}
             >
               <ArrowLeft className="w-4 h-4 mt-1 group-hover:-translate-x-1 transition-transform flex-shrink-0" />
               <div className="text-left">
@@ -371,9 +432,11 @@ export const ProjectDetail = () => {
               onClick={() => {
                 const currentIndex = projects.findIndex(p => p.id === projectId);
                 const nextIndex = currentIndex < projects.length - 1 ? currentIndex + 1 : 0;
-                navigate(`/project/${projects[nextIndex].id}`);
+                const nextProjectId = projects[nextIndex].id;
+                handleProjectNavigation(nextProjectId);
               }}
               className="text-black hover:text-gray-600 transition-colors group flex items-start gap-2 lg:justify-end"
+              disabled={isAnimating}
             >
               <div className="text-right">
                 <span 
@@ -397,12 +460,10 @@ export const ProjectDetail = () => {
         </div>
       </section>
 
-      {/* Separator Line before Footer */}
-      <div className="bg-gray-50">
+      <div className="bg-white">
         <div className="w-full border-b border-gray-200"></div>
       </div>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
