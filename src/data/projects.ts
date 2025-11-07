@@ -178,7 +178,8 @@ export const projects: Project[] = [
     ],
     links: {
       live: 'https://terra.vercel.app/',
-      repo: 'https://github.com/dylanlorrenzo/terra'
+      repo: 'https://github.com/Jaliem/nasahackathon',
+      pitch_deck: 'https://www.canva.com/design/DAG1gnGnv80/cNgWCqUwBAQcY5VHDongAQ/view?utm_content=DAG1gnGnv80&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb81f12a52a'
     },
     featured: true,
     category: 'fullstack',
