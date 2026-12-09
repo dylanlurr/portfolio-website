@@ -48,7 +48,6 @@ async function compressImage(filePath) {
   const relativePath = path.relative(projectImagesDir, filePath);
 
   const image = sharp(filePath);
-  const metadata = await image.metadata();
 
   const pipeline = image
     .resize({
@@ -58,15 +57,13 @@ async function compressImage(filePath) {
     .jpeg({
       quality: QUALITY,
       mozjpeg: true,
-  });
+    });
 
   await pipeline.toFile(tempPath);
   await fs.rename(tempPath, filePath);
 
   return {
     path: relativePath,
-    width: metadata.width ?? null,
-    height: metadata.height ?? null,
     sizeBefore: originalStats.size,
     sizeAfter: (await fs.stat(filePath)).size,
   };

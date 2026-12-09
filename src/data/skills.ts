@@ -1,0 +1,46 @@
+export const skillGroups: { name: string; skills: string[] }[] = [
+  { name: 'Languages', skills: [
+    'Python',
+    'C',
+    'JavaScript',
+    'TypeScript',
+    'Ruby',
+    'SQL',
+    'HTML',
+    'CSS',
+  ] },
+  { name: 'Frameworks', skills: [
+    'React.js',
+    'Next.js',
+    'Ruby on Rails',
+    'Tailwind CSS',
+    'Vite',
+    'TensorFlow',
+    'PyTorch',
+  ] },
+  { name: 'AI & ML', skills: [
+    'Machine Learning',
+    'Deep Learning',
+    'Computer Vision',
+  ] },
+  { name: 'AI & Automation', skills: [
+    'AI-Assisted Development',
+    'AI Agents',
+    'Model Context Protocol (MCP)',
+    'Workflow Automation',
+    'ChatGPT',
+    'Codex',
+  ] },
+  { name: 'DevOps & Security', skills: [
+    'CI/CD',
+    'Secret Management',
+    'Infisical',
+  ] },
+  { name: 'Tools & Platforms', skills: [
+    'Git',
+    'GitHub',
+    'GitLab',
+    'MySQL',
+    'Figma',
+  ] },
+];

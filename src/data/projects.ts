@@ -1,11 +1,10 @@
 export interface Project {
   id: string;
   title: string;
+  summary: string;
   description: string;
   image: string;
-  textColor?: 'text-white' | 'text-black';
-  titleColor?: 'text-white' | 'text-black';
-  dateColor?: 'text-white' | 'text-black';
+  hoverColors: { background: string; text: string };
   role?: string;
   industry?: string[];
   tags: string[];
@@ -22,7 +21,6 @@ export interface Project {
     prototype?: string;
     buidl?: string;
   };
-  featured?: boolean;
   category: 'frontend' | 'ai' | 'quant' | 'fullstack';
   date: string;
   caseStudy?: {
@@ -38,10 +36,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'medivio',
+    hoverColors: { background: '#5aa2df', text: '#ffffff' },
+    summary: 'Bringing everyday healthcare into one place.',
     title: 'MediVio',
     description: 'A comprehensive digital health platform developed by Team ReViLan that addresses fragmented healthcare services through AI camera diagnostics, online consultations, digital medical records, and vaccination management. Features hospital reservations and emergency services, creating a holistic health ecosystem with a SUS score of 78 (Good to Excellent) while supporting Indonesia\'s digital healthcare adoption and UN SDGs.',
     image: '/project-images/medivio/figma-product-mockup.jpeg',
-    textColor: 'text-white',
     role: 'UI/UX Designer',
     industry: ['Healthcare'],
     tags: ['Figma', 'UI/UX Design', 'Prototyping', 'Canva', 'Video Editing', 'Healthcare'],
@@ -53,10 +52,8 @@ export const projects: Project[] = [
     links: {
       case_study: '/work/medivio',
       pitch_deck: 'https://www.canva.com/design/DAGOpzeSjnw/R51MuV78NtoaZccAXcC0Kg/view?utm_content=DAGOpzeSjnw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he7e1455bd9',
-      demo_video: 'https://www.youtube.com/watch?v=bMaId0j2i7M',
       prototype: 'https://www.figma.com/proto/5jOL4j4Oo8NLLhnxa9MKGk/HighFidelity_Medivio_TeamReViLan?node-id=0-1&t=BWVBZQQYtvX45soo-1'
     },
-    featured: true,
     category: 'frontend',
     date: '2024',
     caseStudy: {
@@ -70,6 +67,8 @@ export const projects: Project[] = [
   },
   {
     id: 'meth-math-solver',
+    hoverColors: { background: '#7ca3a0', text: '#ffffff' },
+    summary: 'Turning handwritten math into step-by-step solutions.',
     title: 'Meth',
     description: 'A machine learning project that assists students in solving handwritten mathematical problems through intelligent, step-by-step solutions. Combines computer vision and symbolic computation using CNN for symbol recognition, OCR for text conversion, and SymPy for computation. Addresses learning challenges in Indonesian mathematics education by providing interactive problem-solving support for arithmetic, algebra, and geometry.',
     image: '/project-images/meth/meth-product-mockup.jpeg',
@@ -86,7 +85,6 @@ export const projects: Project[] = [
       pitch_deck: 'https://www.canva.com/design/DAGpxxWvnYw/rHnpesbghYCBDjO8KVP1Pg/view?utm_content=DAGpxxWvnYw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h8c5ec079e5',
       demo_video: 'https://drive.google.com/file/d/1R9pDKK5SaYBscGYFUVyHz0iMV-KAwC8a/view'
     },
-    featured: true,
     category: 'ai',
     date: '2025',
     caseStudy: {
@@ -100,11 +98,11 @@ export const projects: Project[] = [
   },
   {
     id: 'iris-recognition-app',
+    hoverColors: { background: '#264d6c', text: '#ffffff' },
+    summary: 'Turning visual information into spoken feedback.',
     title: 'IRIS',
     description: 'An AI-powered mobile application designed to enhance independence and quality of life for elderly individuals and people with visual impairments. Integrates computer vision, OCR, and text-to-speech to enable users to recognize objects, read text, and receive real-time voice feedback. Built with Flutter, YOLOv11, Google Cloud Vision, and Firebase, optimized for mid-to-low-end Android devices with offline support to ensure broader accessibility in Indonesia.',
     image: '/project-images/iris/iris-product-mockup.jpeg',
-    titleColor: 'text-white',
-    dateColor: 'text-black',
     role: 'Computer Vision Developer',
     industry: ['Accessibility'],
     tags: ['Flutter', 'YOLOv11', 'Google Cloud Vision', 'Firebase', 'OCR', 'Text-to-Speech', 'Accessibility'],
@@ -119,7 +117,6 @@ export const projects: Project[] = [
       demo_video: 'https://drive.google.com/file/d/1wqCd9k1_z7zeduwQUfpjJzqOxzsBXKPb/view',
       prototype: 'https://www.figma.com/proto/AdBe2I15p1w9XObygvsebZ/I.R.I.S?node-id=0-1&t=mo4E3GJak2VP6FP0-1'
     },
-    featured: true,
     category: 'ai',
     date: '2025',
     caseStudy: {
@@ -133,10 +130,11 @@ export const projects: Project[] = [
   },
   {
     id: 'cura-web3-health',
+    hoverColors: { background: '#1da275', text: '#ffffff' },
+    summary: 'Exploring Web3 for better healthcare.',
     title: 'Cura',
     description: 'An AI-powered, Web3-enabled health companion designed to make healthcare accessible, secure, and personalized. Built on Fetch.ai and the Internet Computer (ICP), Cura integrates intelligent symptom analysis, safe pharmaceutical management, doctor scheduling, and wellness tracking into a single platform. Leverages multi-agent technology with specialized agents for doctors, pharmacies, and wellness, supported by ICP canisters and Fetch.ai\'s uAgents framework for secure decentralized data storage and AI-driven insights.',
     image: '/project-images/cura/cura-product-mockup.jpeg',
-    textColor: 'text-white',
     role: 'Full Stack Developer',
     industry: ['Web3', 'Healthcare'],
     tags: ['Python', 'React', 'Motoko', 'Fetch.ai', 'ICP Canisters', 'Web3', 'AI', 'Healthcare'],
@@ -151,7 +149,6 @@ export const projects: Project[] = [
       demo_video: 'https://youtu.be/vHCXjr8FobY',
       buidl: 'https://dorahacks.io/buidl/31744'
     },
-    featured: true,
     category: 'fullstack',
     date: '2025',
     caseStudy: {
@@ -165,10 +162,11 @@ export const projects: Project[] = [
   },
   {
     id: 'terra-climate-ai',
+    hoverColors: { background: '#121212', text: '#ffffff' },
+    summary: 'Working at the intersection of AI and climate.',
     title: 'Terra',
     description: 'A platform for climate intelligence and urban planning.',
     image: '/project-images/terra/terra-product-mockup.jpeg',
-    textColor: 'text-white',
     role: 'Frontend Developer',
     industry: ['Urban Planning', 'Climate Tech'],
     tags: ['React', 'Node.js', 'AI', 'Climate Tech'],
@@ -181,7 +179,6 @@ export const projects: Project[] = [
       repo: 'https://github.com/Jaliem/nasahackathon',
       pitch_deck: 'https://www.canva.com/design/DAG1gnGnv80/cNgWCqUwBAQcY5VHDongAQ/view?utm_content=DAG1gnGnv80&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb81f12a52a'
     },
-    featured: true,
     category: 'fullstack',
     date: '2025',
     caseStudy: {
